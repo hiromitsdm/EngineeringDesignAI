@@ -671,7 +671,7 @@
     .product-intro {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 72px;
+      gap: 40px;   /* narrower gutter: wider text columns (JA left paragraph fits in 4 lines) */
       align-items: start;
       margin-top: 52px;
     }
@@ -1424,33 +1424,17 @@
 
       <div class="product-intro">
         <p class="product-desc" data-i18n="prodDesc">
-          Metis integrates directly into and around CAD,
-          enabling engineers to retrieve general and company-specific engineering knowledge
-          via natural language. It unifies text, image, and geometry information,
-          providing actionable design insights in context.
-          Engineers spend less time searching and more time on actual engineering design.
-          <br/><br/>
-          The system combines a general engineering layer (industry standards, DFM rules,
-          material properties) with a customer-specific layer (company lessons learned,
-          internal guidelines, proprietary standards) to build the company's collective intelligence.
+          Metis connects general knowledge, such as industry standards, DFM (design for manufacturing) rules
+          and material properties, with company-specific knowledge, such as past issues, the history behind
+          design changes and internal standards, across text, drawings and 3D geometry. It then surfaces the
+          knowledge that fits the geometry and context you are designing, with the sources behind it.
         </p>
-
-        <div class="product-layers">
-          <div class="layer">
-            <div class="layer-num">1</div>
-            <div class="layer-content">
-              <div class="layer-title" data-i18n="l1Title">Just-In-Time Retrieval &amp; Generation</div>
-              <div class="layer-desc" data-i18n="l1Desc">Cursor-position spatial context + retrieval system surfaces DFM guidelines, lessons learned, and design standards in real time.</div>
-            </div>
-          </div>
-          <div class="layer">
-            <div class="layer-num">2</div>
-            <div class="layer-content">
-              <div class="layer-title" data-i18n="l2Title">Engineering Tacit Knowledge Capture</div>
-              <div class="layer-desc" data-i18n="l2Desc">The more you use Metis, the more your organization's decision-making process and outputs are captured as tacit, experiential knowledge.</div>
-            </div>
-          </div>
-        </div>
+        <p class="product-desc" data-i18n="prodDesc2">
+          Metis also captures design metadata that never makes it into documents, such as the reasoning
+          behind your most experienced engineers' decisions, through everyday design work. The more it is
+          used, the more knowledge builds up. It stays with the organization when people move or leave,
+          accumulating as tacit, experiential knowledge.
+        </p>
       </div>
 
       <!-- SYSTEM DIAGRAM: deliberately high level (public page, visible to competitors). -->
@@ -1763,11 +1747,8 @@
       pc2Desc: '自動車開発における後工程の設計変更は、1件で金型改修とプログラム遅延により数百万円以上のコストが発生。知見のギャップは構造的な問題であり、人材の入れ替わりとともに悪化します。',
       prodEyebrow: 'プロダクト',
       prodH2: '企業の知識（暗黙知、形式知）を構造知にする<br/>エンジニアリングデザインのためのプラットフォーム。',
-      prodDesc: 'MetisはCAD内外に直接統合され、ハードウェア設計者は自然言語で一般知見と企業固有の知見を検索できます。文字、画像、形状の情報を統合し、コンテキストに基づいた実行可能な設計知見を提供。ハードウェア設計者は探す時間を減らし、本来のエンジニアリングデザインに集中できます。<br/><br/>本システムは、一般知見コンテキスト（産業標準、製品化設計ルール、材料特性）と固有知見コンテキスト（過去プロジェクト知見、内規、独自標準）を統合し、企業の集合知を生成します。',
-      l1Title: 'ジャストインタイムの検索・生成',
-      l1Desc: 'カーソル位置の空間コンテキストと検索システムにより、製品化設計ガイドライン・過去知見・設計標準をリアルタイムに抽出。',
-      l2Title: '設計暗黙知の抽出',
-      l2Desc: 'Metisを使うほど、組織の意思決定プロセスとアウトプットが暗黙知・経験知として蓄えられていく。',
+      prodDesc: '業界標準・DFM（製造性）ルール・材料特性といった一般知見と、過去の不具合や設計変更の経緯、社内基準といった企業固有の知見を、テキスト・図面・3D形状を横断してつなぎます。そのうえで、いま設計している形状と文脈に合った知見を、根拠となる出典付きで提示します。',
+      prodDesc2: 'さらにMetisは、日々の設計業務を通じて熟練設計者の判断理由など、文書に残らない設計メタデータを蓄積します。知見は使われるほど積み上がり、人が異動・退職しても組織に残り、暗黙知・経験知として蓄えられていきます。',
       vEyebrow: 'ビジョン',
       vH2: '企業の全情報に基づいた<br/>設計判断を実現',
       vLead1: 'どのエンジニアも、ドキュメントには残らない判断を積み重ねています。市場不具合を受けてフィレット半径を大きくした理由、公差を変えざるを得ないサプライヤー特有の癖、一人の頭の中にしかない対策。Metisは、最も経験豊富な人を含む現場のエンジニアが設計業務をするそばから、こうした暗黙知を捉え、生まれた瞬間に構造化された検索可能な知見へと変換します。',
@@ -1833,7 +1814,7 @@
       sdSummary: 'Metisは既存のCAD・PLM・共有ドライブ・社内Wikiとつながります。設計しながら質問すると出典付きで答えが届き、いつも通り設計するだけで設計の知見が蓄積されます。両方がエンジニアリングデザインのための組織知プラットフォームとなり、すべての回答を豊かにします。',
       sdTools: '既存のツール', sdDrives: '共有ドライブ', sdWikis: '社内Wiki',
       sd1Tag: '設計しながら<b>質問</b>', sd1T: 'ジャストインタイムの知見検索＆生成', sd1D: '設計中の部品に必要な知見を、出典付きで。',
-      sd2Tag: 'いつも通り<b>設計</b>', sd2T: '設計の知見を自動で蓄積', sd2D: '設計判断の理由が、追加の手間なく残ります。',
+      sd2Tag: 'いつも通り<b>設計</b>', sd2T: '設計の知見を自動で記録', sd2D: '設計判断の理由が、追加の手間なく残ります。',
       sdFeeds: 'すべての回答に反映', sdSaved: '自動で蓄積',
       sd3T: 'エンジニアリングデザインのための組織知プラットフォーム', sd3D: '人やサプライヤーが替わっても、知見は会社に残る。',
       sdLoop: '設計のたびに、答えが豊かになる',
