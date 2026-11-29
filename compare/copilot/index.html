@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="Metis vs. Microsoft 365 Copilot — Metis" data-title-ja="Metis と Microsoft 365 Copilot の比較 — Metis">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Metis vs. Microsoft 365 Copilot — Metis</title>
+  <meta name="description" content="Microsoft 365 Copilot is a general assistant for office work. Metis is built for engineering design: it works on the part in CAD, reads geometry as well as text, and captures what experienced engineers know."/>
+  <link rel="canonical" href="https://metistec.ai/compare/copilot/"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="Metis vs. Microsoft 365 Copilot"/>
+  <meta property="og:description" content="Microsoft 365 Copilot is a general assistant for office work. Metis is built for engineering design: it works on the part in CAD, reads geometry as well as text, and captures what experienced engineers know."/>
+  <meta property="og:url" content="https://metistec.ai/compare/copilot/"/>
+  <meta property="og:image" content="https://metistec.ai/og-image.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" type="image/png" href="/Metis_logo-04.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="/Metis_logo-05.png" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Schibsted+Grotesk:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../blog/post.css"/>
+  <link rel="stylesheet" href="../compare.css"/>
+  <script src="../../blog/post.js"></script>
+</head>
+<body>
+
+  <nav>
+    <a href="../../" class="nav-logo">Metis</a>
+    <div class="nav-right">
+      <a href="../../#contact" class="nav-cta"><span class="lang-en">Request Demo</span><span class="lang-ja">デモを申し込む</span></a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ja">日本語</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Competitor facts come only from Microsoft's public docs (see Sources), reviewed Nov 28, 2026.
+       Like Glean's comparison page, the table lists only areas where Metis is clearly ahead.
+       Left out because the two are comparable: use of customer data for training. -->
+
+  <!-- ═══════════════ ENGLISH ═══════════════ -->
+  <main class="compare lang-en">
+    <header class="cmp-hero">
+      <div class="cmp-eyebrow">A comparison</div>
+      <h1>Metis vs. Microsoft 365 Copilot</h1>
+      <p class="cmp-sub">Microsoft 365 Copilot is a general assistant for office work. Metis is built for engineering design: it works on the part in CAD, reads geometry as well as text, and captures what your most experienced engineers know.</p>
+      <a href="../../#contact" class="cmp-btn">Request a Demo</a>
+    </header>
+
+    <section class="cmp-section">
+      <h2>At a glance</h2>
+      <table class="cmp-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col" class="is-metis">Metis</th><th scope="col">Microsoft 365 Copilot</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Built for</th>
+            <td class="is-metis" data-label="Metis">Engineering design: automotive design engineers and their managers.</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">General work in Microsoft 365 apps such as Word, Excel, PowerPoint, Outlook and Teams.<sup class="src"><a href="#src-1">1</a></sup></td>
+          </tr>
+          <tr>
+            <th scope="row">Where it works</th>
+            <td class="is-metis" data-label="Metis">Inside and around CAD, in the context of the part you are designing.</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">Inside Microsoft 365 apps and Copilot Chat. CAD applications are not among the apps Microsoft lists.<sup class="src"><a href="#src-1">1</a></sup></td>
+          </tr>
+          <tr>
+            <th scope="row">Text, images and geometry</th>
+            <td class="is-metis" data-label="Metis">Combines text, images and geometry, and cites the source of each answer.</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">Its list of supported file formats includes no CAD formats.<sup class="src"><a href="#src-4">4</a></sup></td>
+          </tr>
+          <tr>
+            <th scope="row">Engineering knowledge</th>
+            <td class="is-metis" data-label="Metis">A built-in general engineering layer (industry standards, DFM rules, material properties) plus your company's lessons learned and internal standards.</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">Answers from your organization's Microsoft 365 content and connected sources.<sup class="src"><a href="#src-2">2</a></sup><sup class="src"><a href="#src-3">3</a></sup></td>
+          </tr>
+          <tr>
+            <th scope="row">Tacit knowledge</th>
+            <td class="is-metis" data-label="Metis">Captures the tacit knowledge of experienced engineers and makes it retrievable.</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">Grounds answers in content that already exists in Microsoft 365.<sup class="src"><a href="#src-2">2</a></sup></td>
+          </tr>
+          <!-- DRAFT: Hiro to confirm (Metis deployment claims) -->
+          <tr>
+            <th scope="row">Where your data runs</th>
+            <td class="is-metis" data-label="Metis">On your servers or in your own cloud account. The LLM runs through your cloud account, for example Amazon Bedrock.</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">Cloud-based. Microsoft states that it has no access to on-premises mailboxes.<sup class="src"><a href="#src-5">5</a></sup></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-section">
+      <h2>Built for the way design engineers work</h2>
+
+      <div class="vs-block">
+        <div class="vs-head"><span class="vs-num">01</span><h3>Works on the part, in CAD</h3></div>
+        <div class="vs-cols">
+          <div class="vs-col is-metis"><h4>Metis</h4><ul>
+            <li>Brings design rules, past issues and supplier requirements to the part on your screen.</li>
+            <li>Works inside and around CAD, so engineers stay in their design work.</li>
+          </ul></div>
+          <div class="vs-col is-other"><h4>Microsoft 365 Copilot</h4><ul>
+            <li>Built for documents, email, chats and spreadsheets in Microsoft 365.<sup class="src"><a href="#src-1">1</a></sup></li>
+            <li>CAD applications are not among the apps where Microsoft lists Copilot.<sup class="src"><a href="#src-1">1</a></sup></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="vs-block">
+        <div class="vs-head"><span class="vs-num">02</span><h3>Reads geometry, not just text</h3></div>
+        <div class="vs-cols">
+          <div class="vs-col is-metis"><h4>Metis</h4><ul>
+            <li>Combines text, images and geometry into one answer.</li>
+            <li>Cites the source of every answer.</li>
+          </ul></div>
+          <div class="vs-col is-other"><h4>Microsoft 365 Copilot</h4><ul>
+            <li>Supported file formats cover documents, spreadsheets, presentations, code and common image formats. No CAD formats are listed.<sup class="src"><a href="#src-4">4</a></sup></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="vs-block">
+        <div class="vs-head"><span class="vs-num">03</span><h3>Captures what was never written down</h3></div>
+        <div class="vs-cols">
+          <div class="vs-col is-metis"><h4>Metis</h4><ul>
+            <li>Captures the tacit knowledge of your most experienced engineers.</li>
+            <li>Keeps it with the company as people move on.</li>
+          </ul></div>
+          <div class="vs-col is-other"><h4>Microsoft 365 Copilot</h4><ul>
+            <li>Answers from content that already exists in Microsoft 365.<sup class="src"><a href="#src-2">2</a></sup></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- DRAFT: Hiro to confirm -->
+      <div class="vs-block">
+        <div class="vs-head"><span class="vs-num">04</span><h3>Your data stays in your environment</h3></div>
+        <div class="vs-cols">
+          <div class="vs-col is-metis"><h4>Metis</h4><ul>
+            <li>Runs on your servers or in your own cloud account.</li>
+            <li>The LLM runs through your cloud account, and your data is never used to train shared models.</li>
+          </ul></div>
+          <div class="vs-col is-other"><h4>Microsoft 365 Copilot</h4><ul>
+            <li>Cloud-based. Microsoft states that Copilot has no access to on-premises mailboxes.<sup class="src"><a href="#src-5">5</a></sup></li>
+            <li>Content from on-premises SharePoint Server is indexed into Microsoft 365 through a connector.<sup class="src"><a href="#src-6">6</a></sup></li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cmp-section">
+      <h2>Frequently asked questions</h2>
+      <div class="cmp-faq">
+        <details>
+          <summary>Why choose Metis over Microsoft 365 Copilot for design work?</summary>
+          <p>Microsoft 365 Copilot is a general assistant for Microsoft 365. Metis is built for engineering design: it works on the part in CAD, combines text, images and geometry, and captures the tacit knowledge of experienced engineers.</p>
+        </details>
+        <details>
+          <summary>Can we use Metis alongside Microsoft 365 Copilot?</summary>
+          <p>Yes. Microsoft 365 Copilot covers everyday work in Microsoft 365. Metis covers the design work itself.</p>
+        </details>
+        <!-- DRAFT: Hiro to confirm -->
+        <details>
+          <summary>Where does our engineering data go with Metis?</summary>
+          <p>It stays in your environment. Metis runs on your own servers or in your own cloud account, and the LLM runs through your company's own cloud account, for example Amazon Bedrock. Your data is never used to train shared models. <a href="../../security/">More on security and deployment</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cmp-cta">
+      <h2>See Metis on your own parts.</h2>
+      <p>We work with automotive design engineering teams. Tell us about your CAD environment and we will show you what Metis can do.</p>
+      <a href="../../#contact" class="cmp-btn">Request a Demo</a>
+    </section>
+
+    <div class="cmp-sources">
+      <strong>Sources</strong> (Microsoft public documentation, reviewed November 2026)
+      <ol>
+        <li id="src-1"><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview" target="_blank" rel="noopener">Microsoft 365 Copilot overview</a></li>
+        <li id="src-2"><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy" target="_blank" rel="noopener">Data, privacy, and security for Microsoft 365 Copilot</a></li>
+        <li id="src-3"><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview" target="_blank" rel="noopener">Microsoft 365 Copilot connectors overview</a></li>
+        <li id="src-4"><a href="https://support.microsoft.com/en-us/topic/file-formats-supported-by-copilot-1afb9a70-2232-4753-85c2-602c422af3a8" target="_blank" rel="noopener">File formats supported by Microsoft Copilot</a></li>
+        <li id="src-5"><a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/exchange-hybrid-and-copilot-behaviour" target="_blank" rel="noopener">Exchange hybrid and Copilot behavior</a></li>
+        <li id="src-6"><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/sharepoint-server-overview" target="_blank" rel="noopener">SharePoint Server Copilot connector overview</a></li>
+      </ol>
+      Microsoft, Microsoft 365 and Copilot are trademarks of their respective owners. This page reflects our reading of public information and may not reflect later product changes.
+    </div>
+  </main>
+
+  <!-- ═══════════════ 日本語 ═══════════════ -->
+  <main class="compare lang-ja">
+    <header class="cmp-hero">
+      <div class="cmp-eyebrow">比較</div>
+      <h1>Metis と Microsoft 365 Copilot の比較</h1>
+      <p class="cmp-sub">Microsoft 365 Copilotはオフィス業務のための汎用アシスタントです。Metisはエンジニアリングデザインのためにつくられています。CADで設計中の部品に沿って動作し、文字だけでなく形状も読み取り、熟練設計者の知見を捉えます。</p>
+      <a href="../../#contact" class="cmp-btn">デモを申し込む</a>
+    </header>
+
+    <section class="cmp-section">
+      <h2>比較一覧</h2>
+      <table class="cmp-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col" class="is-metis">Metis</th><th scope="col">Microsoft 365 Copilot</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">対象</th>
+            <td class="is-metis" data-label="Metis">エンジニアリングデザイン。自動車のハードウェア設計者とそのマネージャー。</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">Word、Excel、PowerPoint、Outlook、TeamsなどMicrosoft 365アプリでの一般業務。<sup class="src"><a href="#ja-src-1">1</a></sup></td>
+          </tr>
+          <tr>
+            <th scope="row">利用する場所</th>
+            <td class="is-metis" data-label="Metis">CADの中と周辺で、設計中の部品のコンテキストに沿って動作。</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">Microsoft 365アプリとCopilot Chatの中。Microsoftが挙げるアプリにCADは含まれていません。<sup class="src"><a href="#ja-src-1">1</a></sup></td>
+          </tr>
+          <tr>
+            <th scope="row">文字・画像・形状</th>
+            <td class="is-metis" data-label="Metis">文字、画像、形状を統合し、回答ごとに出典を提示。</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">対応ファイル形式の一覧に、CADの形式は含まれていません。<sup class="src"><a href="#ja-src-4">4</a></sup></td>
+          </tr>
+          <tr>
+            <th scope="row">エンジニアリングの知見</th>
+            <td class="is-metis" data-label="Metis">一般知見（産業標準、製品化設計ルール、材料特性）を標準で備え、企業固有の過去知見や内規と統合。</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">組織のMicrosoft 365コンテンツと接続したデータソースに基づいて回答。<sup class="src"><a href="#ja-src-2">2</a></sup><sup class="src"><a href="#ja-src-3">3</a></sup></td>
+          </tr>
+          <tr>
+            <th scope="row">暗黙知</th>
+            <td class="is-metis" data-label="Metis">熟練設計者の暗黙知を捉え、検索可能な知見に変換。</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">Microsoft 365内にすでにあるコンテンツに基づいて回答。<sup class="src"><a href="#ja-src-2">2</a></sup></td>
+          </tr>
+          <!-- DRAFT: Hiro to confirm (Metis deployment claims) -->
+          <tr>
+            <th scope="row">データの所在</th>
+            <td class="is-metis" data-label="Metis">貴社のサーバー、または貴社自身のクラウドアカウント内。LLMも貴社のクラウドアカウント（例：Amazon Bedrock）を経由して実行。</td>
+            <td class="is-other" data-label="Microsoft 365 Copilot">クラウドベース。Microsoftは、オンプレミスのメールボックスにはアクセスできないと説明しています。<sup class="src"><a href="#ja-src-5">5</a></sup></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-section">
+      <h2>ハードウェア設計者の仕事に合わせてつくられています</h2>
+
+      <div class="vs-block">
+        <div class="vs-head"><span class="vs-num">01</span><h3>CADで、部品に沿って動作</h3></div>
+        <div class="vs-cols">
+          <div class="vs-col is-metis"><h4>Metis</h4><ul>
+            <li>設計ルール、過去の不具合、サプライヤー要件を、画面上の部品に届けます。</li>
+            <li>CADの中と周辺で動作するため、設計者は設計業務から離れずに済みます。</li>
+          </ul></div>
+          <div class="vs-col is-other"><h4>Microsoft 365 Copilot</h4><ul>
+            <li>Microsoft 365のドキュメント、メール、チャット、スプレッドシートのための設計です。<sup class="src"><a href="#ja-src-1">1</a></sup></li>
+            <li>MicrosoftがCopilotの利用先として挙げるアプリに、CADは含まれていません。<sup class="src"><a href="#ja-src-1">1</a></sup></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="vs-block">
+        <div class="vs-head"><span class="vs-num">02</span><h3>文字だけでなく、形状も読み取る</h3></div>
+        <div class="vs-cols">
+          <div class="vs-col is-metis"><h4>Metis</h4><ul>
+            <li>文字、画像、形状を一つの回答に統合します。</li>
+            <li>すべての回答に出典を示します。</li>
+          </ul></div>
+          <div class="vs-col is-other"><h4>Microsoft 365 Copilot</h4><ul>
+            <li>対応ファイル形式は文書、スプレッドシート、プレゼンテーション、コード、一般的な画像形式で、CADの形式は含まれていません。<sup class="src"><a href="#ja-src-4">4</a></sup></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="vs-block">
+        <div class="vs-head"><span class="vs-num">03</span><h3>書かれていない知見を捉える</h3></div>
+        <div class="vs-cols">
+          <div class="vs-col is-metis"><h4>Metis</h4><ul>
+            <li>熟練設計者の暗黙知を捉えます。</li>
+            <li>人が入れ替わっても、企業の集合知として残ります。</li>
+          </ul></div>
+          <div class="vs-col is-other"><h4>Microsoft 365 Copilot</h4><ul>
+            <li>Microsoft 365内にすでにあるコンテンツに基づいて回答します。<sup class="src"><a href="#ja-src-2">2</a></sup></li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- DRAFT: Hiro to confirm -->
+      <div class="vs-block">
+        <div class="vs-head"><span class="vs-num">04</span><h3>データは貴社の環境に</h3></div>
+        <div class="vs-cols">
+          <div class="vs-col is-metis"><h4>Metis</h4><ul>
+            <li>貴社のサーバー、または貴社自身のクラウドアカウント内で動作します。</li>
+            <li>LLMも貴社のクラウドアカウントで実行され、データが共有モデルの学習に使われることはありません。</li>
+          </ul></div>
+          <div class="vs-col is-other"><h4>Microsoft 365 Copilot</h4><ul>
+            <li>クラウドベースです。Microsoftは、Copilotはオンプレミスのメールボックスにアクセスできないと説明しています。<sup class="src"><a href="#ja-src-5">5</a></sup></li>
+            <li>オンプレミスのSharePoint Serverのコンテンツは、コネクタを通じてMicrosoft 365にインデックスされます。<sup class="src"><a href="#ja-src-6">6</a></sup></li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cmp-section">
+      <h2>よくあるご質問</h2>
+      <div class="cmp-faq">
+        <details>
+          <summary>設計業務で、Microsoft 365 CopilotではなくMetisを選ぶ理由は？</summary>
+          <p>Microsoft 365 CopilotはMicrosoft 365向けの汎用アシスタントです。Metisはエンジニアリングデザインのためにつくられており、CADで設計中の部品に沿って動作し、文字・画像・形状を統合し、熟練設計者の暗黙知を捉えます。</p>
+        </details>
+        <details>
+          <summary>Microsoft 365 Copilotと併用できますか？</summary>
+          <p>はい。Microsoft 365 CopilotはMicrosoft 365での日常業務を、Metisは設計業務そのものを支援します。</p>
+        </details>
+        <!-- DRAFT: Hiro to confirm -->
+        <details>
+          <summary>Metisを使うと、設計データはどこに送られますか？</summary>
+          <p>貴社の環境内にとどまります。Metisは貴社のサーバー、または貴社自身のクラウドアカウント内に導入され、LLMは貴社自身のクラウドアカウント（例：Amazon Bedrock）を経由して実行されます。データが共有モデルの学習に使われることはありません。<a href="../../security/">セキュリティと導入形態について</a></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cmp-cta">
+      <h2>自社の部品でMetisをお試しください。</h2>
+      <p>私たちは自動車のハードウェア設計チームと取り組んでいます。CAD環境をお聞かせいただければ、Metisでできることをご紹介します。</p>
+      <a href="../../#contact" class="cmp-btn">デモを申し込む</a>
+    </section>
+
+    <div class="cmp-sources">
+      <strong>出典</strong>（Microsoftの公開ドキュメント、2026年11月確認、英語）
+      <ol>
+        <li id="ja-src-1"><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview" target="_blank" rel="noopener">Microsoft 365 Copilot overview</a></li>
+        <li id="ja-src-2"><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy" target="_blank" rel="noopener">Data, privacy, and security for Microsoft 365 Copilot</a></li>
+        <li id="ja-src-3"><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview" target="_blank" rel="noopener">Microsoft 365 Copilot connectors overview</a></li>
+        <li id="ja-src-4"><a href="https://support.microsoft.com/en-us/topic/file-formats-supported-by-copilot-1afb9a70-2232-4753-85c2-602c422af3a8" target="_blank" rel="noopener">File formats supported by Microsoft Copilot</a></li>
+        <li id="ja-src-5"><a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/exchange-hybrid-and-copilot-behaviour" target="_blank" rel="noopener">Exchange hybrid and Copilot behavior</a></li>
+        <li id="ja-src-6"><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/sharepoint-server-overview" target="_blank" rel="noopener">SharePoint Server Copilot connector overview</a></li>
+      </ol>
+      Microsoft、Microsoft 365、Copilotは各社の商標です。本ページは公開情報に基づく当社の理解であり、その後の製品変更を反映していない場合があります。
+    </div>
+  </main>
+
+  <footer>
+    <a href="../../"><img src="../../Metis_logo-02.png" alt="Metis" height="28"/></a>
+    <ul class="footer-links">
+      <li><a href="../../security/"><span class="lang-en">Security &amp; deployment</span><span class="lang-ja">セキュリティと導入形態</span></a></li>
+      <li><a href="../copilot/"><span class="lang-en">Metis vs. Microsoft 365 Copilot</span><span class="lang-ja">Microsoft 365 Copilotとの比較</span></a></li>
+      <li><a href="../glean/"><span class="lang-en">Metis vs. Glean</span><span class="lang-ja">Gleanとの比較</span></a></li>
+      <li><a href="mailto:hiro@metistec.ai"><span class="lang-en">Contact</span><span class="lang-ja">お問い合わせ</span></a></li>
+    </ul>
+    <div class="footer-copy">© 2026 Metis Technologies, Inc. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

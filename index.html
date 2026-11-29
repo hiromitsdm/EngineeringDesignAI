@@ -207,6 +207,7 @@
     html[lang="ja"] .problem-lead,
     html[lang="ja"] .product-desc,
     html[lang="ja"] .vision-lead,
+    html[lang="ja"] .security-text,
     html[lang="ja"] .team-bio { line-height: 1.9; }
 
     .nav-links a {
@@ -241,15 +242,12 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 80px 24px 60px;
-      /* faint blue glow + engineering-grid texture over the light canvas */
-      background:
-        radial-gradient(ellipse 75% 55% at 50% -10%, rgba(3, 105, 206, 0.07), transparent 65%),
-        linear-gradient(rgba(0, 35, 63, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 35, 63, 0.028) 1px, transparent 1px),
-        var(--bg-light);
-      background-size: auto, 56px 56px, 56px 56px, auto;
+      padding: 56px 24px 60px;
+      background-color: var(--navy);
+      color: var(--ink-dark);
     }
+
+    #hero :focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
 
     .hero-eyebrow {
       display: inline-flex;
@@ -258,13 +256,13 @@
       font-family: var(--font-text);
       font-size: 12px;
       font-weight: 600;
-      color: var(--navy);
+      color: var(--ink-dark);
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      border: 1px solid rgba(0, 35, 63, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       padding: 5px 14px;
       border-radius: var(--r-pill);
-      margin-bottom: 32px;
+      margin-bottom: 24px;
       animation: fadeUp 0.7s ease both;
     }
 
@@ -272,7 +270,7 @@
       content: '';
       width: 6px;
       height: 6px;
-      background: var(--navy);
+      background: var(--blue-bright);
       border-radius: 50%;
       animation: pulse 2.5s infinite;
     }
@@ -288,18 +286,23 @@
       font-size: clamp(40px, 5.5vw, 56px);
       line-height: 1.07;
       letter-spacing: -0.02em;
-      color: var(--ink);
+      color: var(--ink-dark);
       max-width: 820px;
       animation: fadeUp 0.7s 0.08s ease both;
     }
 
-    h1 .accent { color: var(--navy); }
+    h1 .accent { color: var(--blue-bright); }
+
+    /* EN headline: keep it to two lines (break at the <br/>) where there is room */
+    @media (min-width: 1024px) {
+      html:not([lang="ja"]) #hero h1 { max-width: none; white-space: nowrap; font-size: clamp(40px, 4.6vw, 56px); }
+    }
 
     .hero-sub {
       font-family: var(--font-text);
       font-size: 19px;
-      color: var(--text-2);
-      max-width: 580px;
+      color: var(--text-dark-2);
+      max-width: 760px;
       margin-top: 24px;
       line-height: 1.45;
       font-weight: 400;
@@ -309,7 +312,7 @@
     .hero-actions {
       display: flex;
       gap: 14px;
-      margin-top: 40px;
+      margin-top: 32px;
       flex-wrap: wrap;
       justify-content: center;
       animation: fadeUp 0.7s 0.24s ease both;
@@ -349,18 +352,43 @@
 
     .btn-secondary:hover { background: rgba(0, 35, 63, 0.06); }
 
+    /* hero CTAs on the navy canvas */
+    #hero .btn-primary { background: #fff; color: var(--navy); }
+    #hero .btn-secondary { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+    #hero .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* Proof strip: three buyer-facing proof points, teaser for #traction */
+    .proof-strip {
+      margin-top: 26px;
+      max-width: 1152px;
+      display: flex;
+      flex-direction: column;     /* stacked: one proof point per line, left-aligned as a centred block */
+      align-items: flex-start;
+      gap: 8px;
+      font-family: var(--font-text);
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--ink-dark);
+      animation: fadeUp 0.7s 0.32s ease both;
+    }
+
+    .proof-strip > span { display: inline-flex; align-items: center; gap: 7px; }
+    .proof-strip svg { width: 14px; height: 14px; color: var(--blue-bright); flex-shrink: 0; }
+    .proof-strip a { align-self: center; margin-top: 4px; color: var(--blue-bright); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .proof-strip a:hover { opacity: 0.75; }
+
     .hero-stats {
       display: flex;
       gap: 0;
-      margin-top: 72px;
+      margin-top: 48px;
       width: 100%;
-      max-width: 820px;
-      border: 1px solid var(--border-soft);
+      max-width: 760px;   /* same width as the question box */
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: var(--r-xl);
       overflow: hidden;
       background: var(--bg-white);
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-      animation: fadeUp 0.7s 0.32s ease both;
+      animation: fadeUp 0.7s 0.36s ease both;
     }
 
     .stat-item {
@@ -393,6 +421,167 @@
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+
+    /* ── HERO QUESTION BOX (.mq-): example question → sources checked → cited answer ── */
+    .mq-box {
+      width: 100%;
+      max-width: 760px;
+      margin-top: 40px;
+      background: var(--bg-white);
+      color: var(--ink);
+      border-radius: var(--r-xl);
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 0.7s 0.28s ease both;
+    }
+    .mq-input { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--bg-light); }
+    .mq-input > svg { color: var(--text-2); flex: none; }
+    .mq-q { flex: 1; min-width: 0; font-family: var(--font-text); font-size: 17px; line-height: 1.4; color: var(--ink); }
+    .mq-caret { display: inline-block; width: 2px; height: 1.1em; background: var(--navy); margin-left: 2px; vertical-align: -0.18em; animation: mq-blink 1s steps(1) infinite; }
+    .mq-send { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); flex: none; }
+    .mq-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .mq-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: var(--r-pill); background: #eef2f7; color: #33475e; font-size: 13px; font-weight: 500; }
+    .mq-stage { min-height: 190px; margin-top: 16px; }
+    .mq-thinking { display: flex; align-items: center; gap: 10px; padding: 14px 4px; color: var(--text-2); font-size: 15px; }
+    .mq-dots i { display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--navy); animation: mq-pulse 1s ease-in-out infinite; }
+    .mq-dots i:nth-child(2) { animation-delay: .2s; }
+    .mq-dots i:nth-child(3) { animation-delay: .4s; }
+    .mq-card { border: 1px solid #e1e7ef; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; animation: mq-rise .35s ease-out both; }
+    .mq-card-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .mq-card-title { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--navy); }
+    .mq-card-note { font-size: 12px; color: var(--text-2); white-space: nowrap; }
+    .mq-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+    .mq-line span:first-child { flex: 1 1 360px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+    .mq-tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 6px; background: #e8eef6; color: #1d3a5c; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; }
+    .mq-nav { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+    .mq-nav button { width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .mq-nav button span { width: 6px; height: 6px; border-radius: var(--r-pill); background: #9aaabb; transition: width .15s; }
+    .mq-nav button[aria-current="true"] span { width: 22px; background: var(--navy); }
+    .mq-box .mq-nav button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 8px; }
+    .mq-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    html[lang="ja"] .mq-card-title { letter-spacing: .02em; }
+    @keyframes mq-blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+    @keyframes mq-rise { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+    @keyframes mq-pulse { 0%, 100% { opacity: .35 } 50% { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .mq-caret, .mq-card, .mq-dots i { animation: none; } }
+
+    /* ── PRODUCT SYSTEM DIAGRAM (.sd-): existing tools → ask / design as usual → knowledge platform ── */
+    .sd {
+      margin-top: 56px;
+      border-radius: var(--r-xl);
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink-dark);
+      padding: 40px 48px 48px;
+      display: grid;
+      grid-template-columns: 150px 44px 1fr 24px 1fr;
+      grid-template-areas: ". . p1 . p2" "tools ca1 c1 . c2" ". . cb1 . cb2" ". . plat plat plat";
+      align-items: center;
+    }
+    .sd-c1, .sd-c2 { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    .sd-tools { grid-area: tools; text-align: center; }
+    /* tools listed vertically, joined by a bracket that feeds ① */
+    .sd-tools { position: relative; }
+    .sd-tools .sd-label { position: absolute; left: 0; right: 16px; bottom: 100%; }
+    .sd-tools .sd-chips { flex-direction: column; position: relative; margin-right: 16px; }
+    .sd-tools .sd-chip { position: relative; border-radius: 10px; height: 36px; padding: 0 12px; display: flex; align-items: center; justify-content: center; }
+    /* one dot per tool, all at once: chip edge → bracket → merge point (chips 36px tall, 44px pitch); then one dot goes on to ① */
+    .sd-chip i { position: absolute; left: 100%; top: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--blue-bright); box-shadow: 0 0 10px var(--blue-bright);
+                 offset-rotate: 0deg; offset-anchor: center; animation: sd-path-inner 2.6s linear infinite; opacity: 0; }
+    /* each path runs all the way into ①; the four dots reach the merge point at the same moment and overlap from there on */
+    .sd-chip:nth-child(1) i { offset-path: path('M 0 0 H 17 V 66 H 60'); animation-name: sd-path-outer; }
+    .sd-chip:nth-child(2) i { offset-path: path('M 0 0 H 17 V 22 H 60'); animation-name: sd-path-inner; }
+    .sd-chip:nth-child(3) i { offset-path: path('M 0 0 H 17 V -22 H 60'); animation-name: sd-path-inner; }
+    .sd-chip:nth-child(4) i { offset-path: path('M 0 0 H 17 V -66 H 60'); animation-name: sd-path-outer; }
+    @supports not (offset-path: path('M 0 0')) { .sd-chip i { display: none; } }
+    .sd-conn.sd-ca1 i { display: none; }
+    @supports not (offset-path: path('M 0 0')) { .sd-conn.sd-ca1 i:first-child { display: block; animation: sd-right 2s linear infinite; } }
+
+    /* what the engineer does: outside the cards, arrow into ① / ② */
+    .sd-act { display: flex; flex-direction: column; align-items: center; }
+    .sd-p1 { grid-area: p1; } .sd-p2 { grid-area: p2; }
+    .sd-act-box { padding: 10px 24px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 12px; background: rgba(255, 255, 255, 0.06); font-size: 16px; color: var(--ink-dark); white-space: nowrap; }
+    .sd-act-box b { font-weight: 700; }
+    .sd-act::after { content: ''; width: 2px; height: 22px; margin-bottom: 6px; background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)) no-repeat; position: relative; }
+    .sd-act::before { content: ''; order: 2; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid rgba(255, 255, 255, 0.6); margin-top: -6px; margin-bottom: 0; }
+    .sd-tools .sd-chip::after { content: ''; position: absolute; right: -17px; top: 50%; width: 16px; height: 2px; margin-top: -1px; background: rgba(78, 161, 240, 0.3); }
+    .sd-tools .sd-chips::after { content: ''; position: absolute; right: -17px; top: 18px; bottom: 18px; width: 2px; background: rgba(78, 161, 240, 0.3); }
+    .sd-label { font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dark-2); margin-bottom: 12px; }
+    .sd-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .sd-chip { padding: 7px 16px; border-radius: var(--r-pill); border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.04); font-size: 14px; font-weight: 500; }
+
+    .sd-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(78, 161, 240, 0.7);   /* lit, but static */
+      border-radius: 18px;
+      padding: 24px 26px;
+    }
+    .sd-c1 { grid-area: c1; }
+    .sd-c2 { grid-area: c2; }
+    .sd-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--blue-bright); margin-bottom: 10px; }
+    .sd-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blue-bright); color: var(--bg-dark); font-size: 12px; font-weight: 700; }
+    .sd-title .sd-num { margin-right: 10px; vertical-align: 3px; }
+    .sd-card .sd-title { font-size: 19px; }
+    @media (min-width: 1100px) { .sd-card .sd-title { white-space: nowrap; } }   /* one line where the cards are wide enough */
+    .sd-title { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+    .sd-desc { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--text-dark-2); }
+
+    /* connectors: a line with a dot of knowledge travelling along it */
+    .sd-conn { position: relative; height: 64px; display: flex; align-items: center; justify-content: center; }
+    .sd-conn.sd-ca1 { grid-area: ca1; align-self: stretch; height: auto; margin-left: -16px; }
+    /* bracket → ①: horizontal, level with the tool list (offset by half the label height) */
+    .sd-conn.sd-ca1::before { left: 17px; right: 0; top: 50%; bottom: auto; width: auto; height: 2px; margin: -1px 0 0; }
+    .sd-conn.sd-ca1 i { top: 50%; left: 0; margin: -4px 0 0; animation-name: sd-right; } .sd-cb1 { grid-area: cb1; } .sd-cb2 { grid-area: cb2; }
+    .sd-conn::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(78, 161, 240, 0.3); }
+    .sd-conn i { position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--blue-bright); box-shadow: 0 0 10px var(--blue-bright); animation: sd-down 2s linear infinite; }
+    .sd-conn i:nth-child(2) { animation-delay: 1s; }
+    .sd-conn.up i { animation-name: sd-up; }
+    .sd-conn span { position: absolute; left: calc(50% + 16px); top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--text-dark-2); white-space: nowrap; }
+
+    .sd-plat {
+      grid-area: plat;
+      display: grid;
+      background: rgba(78, 161, 240, 0.08);
+      border: 1px solid rgba(78, 161, 240, 0.55);
+      border-radius: 18px;
+      padding: 26px 28px;
+    }
+    .sd-plat .sd-title { font-size: 23px; }
+    .sd-loop { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--blue-bright); }
+    .sd-loop b { display: inline-block; margin-right: 6px; animation: sd-spin 6s linear infinite; }
+
+
+    .sd.sd-paused, .sd.sd-paused * { animation-play-state: paused !important; }
+
+    @keyframes sd-down { 0% { top: 0; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { top: calc(100% - 8px); opacity: 0 } }
+    @keyframes sd-right { 0% { left: 0; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { left: calc(100% - 8px); opacity: 0 } }
+    /* merge point reached at 55% of the cycle: outer path 83/126 px = 65.9%, inner path 39/82 px = 47.6% */
+    @keyframes sd-path-outer { 0% { offset-distance: 0%; opacity: 0 } 8% { opacity: 1 } 55% { offset-distance: 65.9% } 92% { offset-distance: 100%; opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+    @keyframes sd-path-inner { 0% { offset-distance: 0%; opacity: 0 } 8% { opacity: 1 } 55% { offset-distance: 47.6% } 92% { offset-distance: 100%; opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+    @keyframes sd-up   { 0% { top: calc(100% - 8px); opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { top: 0; opacity: 0 } }
+    @keyframes sd-spin { to { transform: rotate(360deg) } }
+    @media (prefers-reduced-motion: reduce) {
+      .sd *, .sd-card { animation: none !important; }
+      .sd-conn i { display: none; }
+    }
+    html[lang="ja"] .sd-label { letter-spacing: 0.08em; }
+    html[lang="ja"] .sd-title { letter-spacing: 0.01em; line-height: 1.4; }
+
+    /* ── PRODUCT VIDEO SLOT ── */
+    .product-video {
+      margin-top: 56px;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      aspect-ratio: 16 / 9;
+    }
+    .product-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     /* ── SECTION BASE ── */
     .section {
@@ -544,6 +733,41 @@
       color: var(--text-2);
       line-height: 1.6;
     }
+
+    /* ── SECURITY & DEPLOYMENT ── */
+    #security { background: var(--bg-white); border-top: 1px solid var(--border-soft); }
+
+    .security-band {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .security-icon { width: 28px; height: 28px; color: var(--navy); flex-shrink: 0; }
+
+    .security-text {
+      flex: 1;
+      font-family: var(--font-text);
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    .security-text strong { color: var(--ink); font-weight: 600; }
+
+    .security-link {
+      font-family: var(--font-text);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy-link);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .security-link:hover { opacity: 0.75; }
 
     /* ── VISION ── */
     #vision {
@@ -1007,6 +1231,8 @@
       display: flex;
       gap: 24px;
       list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .footer-links a {
@@ -1042,6 +1268,33 @@
       #hero { min-height: 70vh; padding: 64px 20px 48px; }
       h1 { font-size: clamp(36px, 8vw, 48px); }
       .hero-stats { flex-direction: column; }
+      .proof-strip { flex-direction: column; gap: 8px; font-size: 13px; }
+      .proof-strip > span { align-items: flex-start; text-align: left; }
+      .proof-strip svg { margin-top: 2px; }
+      .mq-box { margin-top: 32px; padding: 14px; }
+      .mq-input { padding: 0 12px; gap: 10px; }
+      .mq-q { font-size: 15px; }
+      .mq-stage { min-height: 330px; }
+      .mq-card { padding: 14px; }
+      .mq-card-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .product-video { margin-top: 40px; }
+      .sd { margin-top: 40px; padding: 28px 18px 24px; grid-template-columns: 1fr; grid-template-areas: "p1" "c1" "ca1" "tools" "p2" "c2" "cb2" "plat"; }
+      .sd-cb1 { display: none; }
+      .sd-p2 { margin-top: 28px; }
+      .sd-chip i { display: none; }
+      .sd-conn.sd-ca1 i, .sd-conn.sd-ca1 i:nth-child(2) { display: block; animation: sd-up 2s linear infinite; }
+      .sd-conn.sd-ca1 i:nth-child(2) { animation-delay: 1s; }
+      .sd-tools .sd-chips { flex-direction: row; margin-right: 0; }
+      .sd-tools .sd-chip { border-radius: var(--r-pill); }
+      .sd-tools .sd-chip::after, .sd-tools .sd-chips::after { display: none; }
+      .sd-tools .sd-label { position: static; }
+      .sd-conn.sd-ca1 { height: 48px; margin-left: 0; }
+      .sd-conn.sd-ca1::before { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto; margin: 0 0 0 -1px; }
+      .sd-conn.sd-ca1 i { left: 50%; top: 0; margin: 0 0 0 -4px; }
+      .sd-conn { height: 48px; }
+      .sd-plat { grid-template-columns: 1fr; padding: 22px 20px; }
+      .sd-title, .sd-card .sd-title { font-size: 19px; white-space: normal; }
+      .sd-plat .sd-title { font-size: 20px; }
       .stat-item { border-right: none; border-bottom: 1px solid var(--border-soft); }
       .stat-item:last-child { border-bottom: none; }
       .section { padding: 72px 20px; }
@@ -1052,6 +1305,7 @@
       .news-grid { grid-template-columns: 1fr; margin-top: 36px; }
       .product-intro { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; }
       .team-grid { grid-template-columns: 1fr; }
+      .security-band { flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 20px; }
       .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
       .form-row { grid-template-columns: 1fr; }
       #contact { padding: 72px 20px; }
@@ -1091,18 +1345,31 @@
   <section id="hero">
     <div class="hero-eyebrow" data-i18n="heroEyebrow">Startup from MIT · Institutional Knowledge Platform for Engineering Design</div>
     <h1 data-i18n="heroH1">
-      Engineering knowledge,<br/>
-      <span class="accent">wired to your geometry.</span>
+      Every part you design,<br/>
+      <span class="accent">backed by your experts&rsquo; know-how.</span>
     </h1>
-    <p class="hero-sub" data-i18n="heroSub">
-      Metis is engineering design intelligence for engineers —
-      surfacing DFM guidelines, lessons learned, and design standards in real time,
-      connected directly to the part you are working on.
-    </p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary" data-i18n="ctaDemo">Request a Demo</a>
       <a href="#product" class="btn-secondary" data-i18n="ctaHow">See How It Works</a>
     </div>
+    <!-- Animated example question → cited answer. Strings live in MQ_CONTENT (script below). -->
+    <div class="mq-box">
+      <div class="mq-input">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+        <div class="mq-q"><span id="mq-typed" aria-hidden="true"></span><span class="mq-caret" aria-hidden="true"></span></div>
+        <span class="mq-send" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+      <p id="mq-live" class="mq-sr" aria-live="polite"></p>
+      <div class="mq-chips" id="mq-chips"></div>
+      <div class="mq-stage" id="mq-stage"></div>
+      <div class="mq-nav" id="mq-nav" role="group"></div>
+    </div>
+    <p class="proof-strip" aria-label="Proof points">
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof1">Built by a former Toyota design release engineer (10+ years, 14 patents)</span></span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof2">100+ interviews with automotive design engineers</span></span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof3">Working with OEMs and Tier 1 suppliers in the US and Japan</span></span>
+      <a href="#traction" data-i18n="proofMore">See traction →</a>
+    </p>
     <div class="hero-stats">
       <div class="stat-item">
         <div class="value-title" data-i18n="val1T">Faster design cycle<br/>with fewer errors</div>
@@ -1112,7 +1379,6 @@
         <div class="value-title" data-i18n="val2T">Accumulate knowledge<br/>before experts leave</div>
         <div class="value-desc" data-i18n="val2D">Tacit know-how from your most experienced engineers is captured and structured, so it stays with the company.</div>
       </div>
-    </div>
     </div>
   </section>
 
@@ -1171,21 +1437,70 @@
 
         <div class="product-layers">
           <div class="layer">
-            <div class="layer-num">L1</div>
+            <div class="layer-num">1</div>
             <div class="layer-content">
               <div class="layer-title" data-i18n="l1Title">Just-In-Time Retrieval &amp; Generation</div>
               <div class="layer-desc" data-i18n="l1Desc">Cursor-position spatial context + retrieval system surfaces DFM guidelines, lessons learned, and design standards in real time.</div>
             </div>
           </div>
           <div class="layer">
-            <div class="layer-num">L2</div>
+            <div class="layer-num">2</div>
             <div class="layer-content">
               <div class="layer-title" data-i18n="l2Title">Engineering Tacit Knowledge Capture</div>
-              <div class="layer-desc" data-i18n="l2Desc">The system probes what it does not yet know, drawing out the tacit knowledge that lives only in engineers' heads.</div>
+              <div class="layer-desc" data-i18n="l2Desc">The more you use Metis, the more your organization's decision-making process and outputs are captured as tacit, experiential knowledge.</div>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- SYSTEM DIAGRAM: deliberately high level (public page, visible to competitors). -->
+      <div class="sd" id="sysDiagram" role="img" aria-labelledby="sdSummary">
+        <p id="sdSummary" class="mq-sr" data-i18n="sdSummary">Metis connects to your existing CAD, PLM, shared drives and internal wikis. Engineers ask while designing and get answers with sources; as they design as usual, engineering know-how is captured. Both build an institutional knowledge platform for engineering design that makes every answer richer.</p>
+        <div class="sd-tools" aria-hidden="true">
+          <div class="sd-label" data-i18n="sdTools">Your existing tools</div>
+          <div class="sd-chips"><span class="sd-chip"><span>CAD</span><i></i></span><span class="sd-chip"><span>PLM</span><i></i></span><span class="sd-chip"><span data-i18n="sdDrives">Shared drives</span><i></i></span><span class="sd-chip"><span data-i18n="sdWikis">Internal wikis</span><i></i></span></div>
+        </div>
+        <div class="sd-conn sd-ca1" aria-hidden="true"><i></i><i></i></div>
+        <div class="sd-act sd-p1" aria-hidden="true"><div class="sd-act-box" data-i18n="sd1Tag"><b>Ask</b> while designing</div></div>
+        <div class="sd-act sd-p2" aria-hidden="true"><div class="sd-act-box" data-i18n="sd2Tag"><b>Design</b> as usual</div></div>
+        <div class="sd-card sd-c1" aria-hidden="true">
+          <div class="sd-title"><span class="sd-num">1</span><span data-i18n="sd1T">Just-in-time retrieval &amp; generation</span></div>
+          <div class="sd-desc" data-i18n="sd1D">The right knowledge, with sources, for the part you are designing.</div>
+        </div>
+        <div class="sd-card sd-c2" aria-hidden="true">
+          <div class="sd-title"><span class="sd-num">2</span><span data-i18n="sd2T">Engineering know-how, captured</span></div>
+          <div class="sd-desc" data-i18n="sd2D">The reasoning behind design decisions is kept, without extra work.</div>
+        </div>
+        <div class="sd-conn up sd-cb1" aria-hidden="true"><i></i><i></i><span data-i18n="sdFeeds">Feeds every answer</span></div>
+        <div class="sd-conn sd-cb2" aria-hidden="true"><i></i><i></i><span data-i18n="sdSaved">Captured automatically</span></div>
+        <div class="sd-plat" aria-hidden="true">
+          <div>
+            <div class="sd-title"><span class="sd-num">3</span><span data-i18n="sd3T">Institutional Knowledge Platform for Engineering Design</span></div>
+            <div class="sd-desc" data-i18n="sd3D">Knowledge stays with the company when people or suppliers change.</div>
+            <div class="sd-loop"><b>↻</b><span data-i18n="sdLoop">Every design makes the next answer richer</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT VIDEO (parked while the diagram fills this slot). To use: restore this block; the loader script is already in place.
+      <div class="product-video">
+        <video id="productVideo" muted loop playsinline preload="none"
+               poster="assets/product-demo-poster.jpg"
+               data-src="assets/product-demo.mp4"
+               aria-labelledby="productVideoLabel"></video>
+        <span id="productVideoLabel" class="mq-sr">Metis product demo: retrieving design knowledge inside CAD</span>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <!-- SECURITY BAND (details live on /security/) -->
+  <!-- DRAFT: Hiro to confirm -->
+  <section id="security">
+    <div class="security-band reveal">
+      <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>
+      <p class="security-text"><strong data-i18n="secT">Your engineering data stays in your environment.</strong> <span data-i18n="secD">Metis runs on your servers or in your own cloud account, and your data is never used to train shared models.</span></p>
+      <a href="security/" class="security-link" data-i18n="secLink">Security &amp; deployment →</a>
     </div>
   </section>
 
@@ -1312,7 +1627,7 @@
           <div class="traction-icon">🚀</div>
           <div class="traction-text">
             <div class="traction-title" data-i18n="tr5T">Top 10% of Y Combinator applicants</div>
-            <div class="traction-desc" data-i18n="tr5D">Ranked in the top 10% of applicants for Y Combinator Summer 2026 on our first attempt.</div>
+            <div class="traction-desc" data-i18n="tr5D">Ranked in the top 10% of Y Combinator applicants on our first attempt.</div>
           </div>
         </div>
       </div>
@@ -1420,6 +1735,9 @@
   <footer>
     <div class="footer-logo"><img src="Metis_logo-02.png" alt="Metis" height="28"/></div>
     <ul class="footer-links">
+      <li><a href="security/" data-i18n="footSecurity">Security &amp; deployment</a></li>
+      <li><a href="compare/copilot/" data-i18n="footCopilot">Metis vs. Microsoft 365 Copilot</a></li>
+      <li><a href="compare/glean/" data-i18n="footGlean">Metis vs. Glean</a></li>
       <li><a href="mailto:hiro@metistec.ai" data-i18n="footContact">Contact</a></li>
     </ul>
     <div class="footer-copy" data-i18n="footCopy">© 2026 Metis Technologies, Inc. All rights reserved.</div>
@@ -1431,8 +1749,7 @@
       navProblem: '課題', navProduct: 'プロダクト', navVision: 'ビジョン', navTeam: 'チーム',
       navTraction: 'トラクション', navCta: 'デモを申し込む',
       heroEyebrow: 'MIT発 · エンジニアリングデザインのための組織知プラットフォーム',
-      heroH1: '設計部品につながった<br/><span class="accent">企業の集合知</span>',
-      heroSub: 'Metisはハードウェア設計者のためのエンジニアリングデザインインテリジェンスを提供します。製品化設計ガイドライン、過去プロジェクト知見、設計標準をリアルタイムに抽出し、高品質な部品の効率的な設計を実現します。',
+      heroH1: '設計するすべての部品に、<br/><span class="accent">熟練設計者の知見を。</span>',
       ctaDemo: 'デモを申し込む', ctaHow: 'プロダクトを見る',
       val1T: 'ミスの少ない<br/>速い設計サイクル',
       val1D: '設計中に必要な基準や過去知見が提示され、後工程での高コストな設計変更を未然に防ぎます。',
@@ -1451,7 +1768,7 @@
       l1Title: 'ジャストインタイムの検索・生成',
       l1Desc: 'カーソル位置の空間コンテキストと検索システムにより、製品化設計ガイドライン・過去知見・設計標準をリアルタイムに抽出。',
       l2Title: '設計暗黙知の抽出',
-      l2Desc: 'システムの未知の知により、人間の頭の中に存在する暗黙知を抽出。',
+      l2Desc: 'Metisを使うほど、組織の意思決定プロセスとアウトプットが暗黙知・経験知として蓄えられていく。',
       vEyebrow: 'ビジョン',
       vH2: '企業の全情報に基づいた<br/>設計判断を実現',
       vLead1: 'どのエンジニアも、ドキュメントには残らない判断を積み重ねています。市場不具合を受けてフィレット半径を大きくした理由、公差を変えざるを得ないサプライヤー特有の癖、一人の頭の中にしかない対策。Metisは、最も経験豊富な人を含む現場のエンジニアが設計業務をするそばから、こうした暗黙知を捉え、生まれた瞬間に構造化された検索可能な知見へと変換します。',
@@ -1476,7 +1793,7 @@
       tr4T: 'MIT発のスタートアップ',
       tr4D: 'Bill Aulet教授の起業101クラスから誕生し、MIT Sandbox Innovation Fund Programによる支援を受ける。MIT $100K起業コンペでMITスタートアップ80社のうちトップ7社のうちの一社に選出（<a href="https://www.youtube.com/live/wkhGFYeK5D4?si=vFq5sny27AhLlAWw&t=3605">ピッチ動画</a>）。',
       tr5T: 'Y Combinator トップ10%',
-      tr5D: '初挑戦でY Combinator Summer 2026応募者のトップ10%にランクイン。',
+      tr5D: '初挑戦でY Combinator応募者のトップ10%にランクイン。',
       navNews: 'ニュース', newsEyebrow: 'ニュース', newsH2: '最新ニュース', newsMore: '続きを読む →',
       news1Date: '2026年10月24日',
       news1T: 'Metis、Founder University Japan US Immersion Weekで投資家の推薦数2位に',
@@ -1505,6 +1822,22 @@
       phFirst: '太郎', phLast: '山田', phEmail: 'taro@company.com', phCompany: 'トヨタ、キヤノン、三菱重工…',
       phMsg: 'チーム構成、CAD環境、お問い合わせのきっかけなどをお聞かせください…',
       footContact: 'お問い合わせ',
+      footCopilot: 'Microsoft 365 Copilotとの比較', footGlean: 'Gleanとの比較',
+      footSecurity: 'セキュリティと導入形態',
+      proof1: '元トヨタ設計主任エンジニアが開発（10年以上・特許14件）',
+      proof2: '自動車のハードウェア設計者100名以上へのインタビュー',
+      proof3: '日米の自動車OEM・Tier 1サプライヤーと協働',
+      proofMore: '実績を見る →',
+      secT: '設計データは、貴社の環境から出しません。',
+      secD: 'Metisは貴社のサーバー、または貴社自身のクラウドアカウント内で動作し、データが共有モデルの学習に使われることはありません。',
+      secLink: 'セキュリティと導入形態 →',
+      sdSummary: 'Metisは既存のCAD・PLM・共有ドライブ・社内Wikiとつながります。設計しながら質問すると出典付きで答えが届き、いつも通り設計するだけで設計の知見が蓄積されます。両方がエンジニアリングデザインのための組織知プラットフォームとなり、すべての回答を豊かにします。',
+      sdTools: '既存のツール', sdDrives: '共有ドライブ', sdWikis: '社内Wiki',
+      sd1Tag: '設計しながら<b>質問</b>', sd1T: 'ジャストインタイムの知見検索＆生成', sd1D: '設計中の部品に必要な知見を、出典付きで。',
+      sd2Tag: 'いつも通り<b>設計</b>', sd2T: '設計の知見を自動で蓄積', sd2D: '設計判断の理由が、追加の手間なく残ります。',
+      sdFeeds: 'すべての回答に反映', sdSaved: '自動で蓄積',
+      sd3T: 'エンジニアリングデザインのための組織知プラットフォーム', sd3D: '人やサプライヤーが替わっても、知見は会社に残る。',
+      sdLoop: '設計のたびに、答えが豊かになる',
       footCopy: '© 2026 Metis Technologies, Inc. All rights reserved.'
     };
 
@@ -1529,6 +1862,152 @@
       .some(l => (l || '').toLowerCase().startsWith('ja'));
     let currentLang = savedLang || (prefersJa ? 'ja' : 'en');
 
+    // ── HERO QUESTION BOX ── EN/JA text as supplied by Hiro (metis-hero-question-box.html). Do not edit without asking.
+    const MQ_CONTENT = {
+      en: {
+        thinking: 'Checking drawings, standards, change records and supplier specs…',
+        note: 'Illustrative example',
+        navLabel: 'Example questions',
+        showExample: 'Show example',
+        sources: ['CATIA', 'NX', 'Teamcenter', '3DEXPERIENCE', 'Windchill', 'SharePoint', 'Excel specs'],
+        items: [
+          { q: 'Which past field issue applies to the bracket I’m designing now?', title: '2 related past issues, 1 guideline', a: [
+            ['Weld crack at the hinge-side bracket on the previous program.', 'Problem report'],
+            ['Root cause: plate thickness reduced late for weight.', 'Change record'],
+            ['Add a rib near the weld flange for this load case.', 'Design guideline'] ] },
+          { q: 'Why did we change this fillet radius on the last program?', title: 'Design rationale found', a: [
+            ['Radius increased after a forming split at die tryout.', 'Stamping feasibility'],
+            ['Change approved by body engineering; part number revised.', 'Change record'],
+            ['The internal standard still requires it for this steel grade.', 'Internal standard'] ] },
+          { q: 'Which supplier requirement conflicts with this hole position?', title: '1 conflict, 1 suggested fix', a: [
+            ['Hole sits closer to the flange edge than the supplier minimum.', 'Supplier spec'],
+            ['The same conflict was flagged on a similar part last year.', 'Supplier feedback'],
+            ['Move the hole inboard or add a local reinforcement.', 'DFM guideline'] ] },
+          { q: 'What should I watch for on DFM for this part?', title: '2 DFM points to check', a: [
+            ['Flange length is below the minimum for this draw depth.', 'DFM rule'],
+            ['A similar flange needed a tooling re-cut on a past program.', 'Tooling record'] ] },
+          { q: 'What does the veteran on this part know that isn’t in PLM?', title: 'Expert knowledge', a: [
+            ['Seal-gap tolerance is held tighter than the drawing after cold-weather testing.', 'Expert note'],
+            ['Check door-closing effort whenever the hinge offset changes.', 'Expert note'] ] }
+        ]
+      },
+      ja: {
+        thinking: '図面、標準、変更記録、サプライヤー仕様を確認中…',
+        note: 'イメージ例',
+        navLabel: '質問の例',
+        showExample: '例を表示',
+        sources: ['CATIA', 'NX', 'Teamcenter', '3DEXPERIENCE', 'Windchill', 'SharePoint', 'Excel仕様書'],
+        items: [
+          { q: '今設計しているブラケットに関係する過去の市場不具合は？', title: '関連する過去不具合2件、ガイドライン1件', a: [
+            ['前機種でヒンジ側ブラケットに溶接割れが発生。', '不具合報告'],
+            ['原因：軽量化のため終盤で板厚を削減。', '設計変更記録'],
+            ['この荷重条件では溶接フランジ近くにリブを追加。', '設計ガイドライン'] ] },
+          { q: '前機種でこのフィレットRを変更した理由は？', title: '設計意図が見つかりました', a: [
+            ['型トライでの成形割れを受けてRを拡大。', 'プレス成形性検討'],
+            ['ボデー設計で承認、品番改訂済み。', '設計変更記録'],
+            ['この鋼種では社内標準で現在も必要。', '社内標準'] ] },
+          { q: 'この穴位置と矛盾するサプライヤー要件は？', title: '矛盾1件、修正案1件', a: [
+            ['穴がフランジ端に近く、サプライヤーの最小値を下回る。', 'サプライヤー仕様'],
+            ['昨年、類似部品でも同じ指摘あり。', 'サプライヤー指摘'],
+            ['穴を内側に移動するか、局所補強を追加。', 'DFMガイドライン'] ] },
+          { q: 'この部品について、DFMで注意すべき点は？', title: 'DFM上の注意点2件', a: [
+            ['この絞り深さに対してフランジ長が最小値未満。', 'DFMルール'],
+            ['過去機種で類似フランジの金型修正が発生。', '金型記録'] ] },
+          { q: 'この部品のベテランが知っていて、PLMにないことは？', title: '熟練者の知見', a: [
+            ['寒冷地試験の結果、シール隙間の公差は図面より厳しく管理。', '熟練者メモ'],
+            ['ヒンジオフセットを変えたら必ずドア閉め力を確認。', '熟練者メモ'] ] }
+        ]
+      }
+    };
+
+    const mqSetLang = (function () {
+      const TYPE_MS = 38, THINK_MS = 900, HOLD_MS = 4600, DELETE_STEP = 3;
+      const box = document.querySelector('.mq-box');
+      const typedEl = document.getElementById('mq-typed');
+      const stage = document.getElementById('mq-stage');
+      const nav = document.getElementById('mq-nav');
+      const chips = document.getElementById('mq-chips');
+      const live = document.getElementById('mq-live');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let C = MQ_CONTENT.en, qi = 0, n = 0, phase = 'typing', t = 0, timer = null, inView = true;
+
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+      function build() {
+        chips.innerHTML = C.sources.map(s => '<span class="mq-chip">' + esc(s) + '</span>').join('');
+        nav.setAttribute('aria-label', C.navLabel);
+        nav.innerHTML = C.items.map((it, i) =>
+          '<button type="button" data-i="' + i + '" aria-label="' + esc(C.showExample + ' ' + (i + 1) + ': ' + it.q) + '"><span></span></button>').join('');
+      }
+
+      function render() {
+        const item = C.items[qi];
+        typedEl.textContent = item.q.slice(0, n);
+        nav.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === qi ? 'true' : 'false'));
+        if (phase === 'thinking') {
+          stage.innerHTML = '<div class="mq-thinking"><span class="mq-dots" aria-hidden="true"><i></i><i></i><i></i></span>' + esc(C.thinking) + '</div>';
+        } else if (phase === 'answer') {
+          if (!stage.querySelector('.mq-card')) {
+            stage.innerHTML = '<div class="mq-card"><div class="mq-card-head"><span class="mq-card-title">' + esc(item.title) + '</span><span class="mq-card-note">' + esc(C.note) + '</span></div>' +
+              item.a.map(l => '<div class="mq-line"><span>' + esc(l[0]) + '</span><span class="mq-tag">' + esc(l[1]) + '</span></div>').join('') + '</div>';
+            live.textContent = item.q + ' ' + item.a.map(l => l[0]).join(' ');
+          }
+        } else {
+          stage.innerHTML = '';
+        }
+      }
+
+      function tick() {
+        const q = C.items[qi].q;
+        if (phase === 'typing') { if (n < q.length) n++; else { phase = 'thinking'; t = 0; } }
+        else if (phase === 'thinking') { t += TYPE_MS; if (t >= THINK_MS) { phase = 'answer'; t = 0; } }
+        else if (phase === 'answer') { t += TYPE_MS; if (t >= HOLD_MS) { phase = 'deleting'; t = 0; } }
+        else { if (n > 0) n = Math.max(0, n - DELETE_STEP); else { qi = (qi + 1) % C.items.length; phase = 'typing'; } }
+        render();
+      }
+
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      function start() { stop(); if (!reduced && !document.hidden && inView) timer = setInterval(tick, TYPE_MS); }
+      function show(i) { qi = i; n = C.items[i].q.length; phase = 'answer'; t = 0; stage.innerHTML = ''; render(); start(); }
+
+      nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+      document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+      // Also pause while the hero is scrolled out of view (saves CPU and stops off-screen announcements).
+      new IntersectionObserver(es => { inView = es[0].isIntersecting; inView ? start() : stop(); }).observe(box);
+
+      return function (lang) {
+        C = MQ_CONTENT[lang === 'ja' ? 'ja' : 'en'];
+        build();
+        if (reduced) show(qi);
+        else { n = 0; phase = 'typing'; t = 0; stage.innerHTML = ''; render(); start(); }
+      };
+    })();
+    mqSetLang('en');
+
+    // ── SYSTEM DIAGRAM: pause the loop while it is off screen ──
+    (function () {
+      const d = document.getElementById('sysDiagram');
+      if (d) new IntersectionObserver(es => d.classList.toggle('sd-paused', !es[0].isIntersecting)).observe(d);
+    })();
+
+    // ── PRODUCT VIDEO: load only when near the viewport; reduced motion = poster only, no autoplay ──
+    (function () {
+      const v = document.getElementById('productVideo');
+      if (!v) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { v.removeAttribute('loop'); v.controls = true; }
+      new IntersectionObserver((es, obs) => {
+        es.forEach(e => {
+          if (e.isIntersecting) {
+            if (!v.src) v.src = v.dataset.src;
+            if (!reduced) v.play().catch(() => {});
+          } else if (!v.paused) {
+            v.pause();
+          }
+        });
+      }, { rootMargin: '200px 0px' }).observe(v);
+    })();
+
     function setLang(lang) {
       currentLang = lang;
       localStorage.setItem('dfai-lang', lang);
@@ -1546,6 +2025,7 @@
       document.querySelectorAll('.lang-toggle button').forEach(b => {
         b.classList.toggle('active', b.dataset.lang === lang);
       });
+      mqSetLang(lang);
     }
 
     document.querySelectorAll('.lang-toggle button').forEach(b => {
