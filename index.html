@@ -1278,7 +1278,11 @@
       .hero-eyebrow { font-size: 10.5px; letter-spacing: 0.6px; padding: 6px 14px; text-align: left; }
       .nav-logo-img { height: 36px; margin-left: -5px; }
       nav { height: 56px; }
-      .hero-copy h1 { font-size: clamp(28px, 7.6vw, 40px); }   /* JA size: html[lang="ja"] #hero h1 below */
+      .hero-copy h1 { font-size: clamp(28px, 7.6vw, 40px); }
+      /* phones: keep both CTAs side by side */
+      .hero-copy .hero-actions { flex-wrap: nowrap; gap: 10px; width: 100%; }
+      #hero .hero-actions .btn-primary, #hero .hero-actions .btn-secondary { flex: 0 1 auto; padding: 12px 18px; font-size: 15px; white-space: nowrap; text-align: center; }
+   /* JA size: html[lang="ja"] #hero h1 below */
       .hero-eyebrow::before { display: none; }
       .hero-stats { flex-direction: column; }
       .value-desc br { display: none; }   /* JA line breaks are for desktop widths only */
@@ -1339,6 +1343,12 @@
       .footer-bottom { margin-top: 44px; }
       .demo-form { padding: 24px; }
     }
+
+    /* very narrow phones (e.g. 320px): smaller CTAs so both still fit on one row */
+    @media (max-width: 360px) {
+      #hero .hero-actions .btn-primary, #hero .hero-actions .btn-secondary { padding: 10px 12px; font-size: 13.5px; }
+      .hero-copy .hero-actions { gap: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -1384,7 +1394,7 @@
     </div>
     <p class="proof-strip" aria-label="Proof points">
       <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof1">Built by a former Toyota design release engineer (10+ years, 14 patents)</span></span>
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof2">100+ interviews with automotive design engineers</span></span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof2">100+ interviews with hardware design engineers</span></span>
       <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof3">Working with OEMs and Tier 1 suppliers in the US and Japan</span></span>
       <a href="#traction" data-i18n="proofMore">See traction →</a>
     </p>
@@ -1869,7 +1879,7 @@
       footCopilot: 'Microsoft 365 Copilotとの比較', footGlean: 'Gleanとの比較',
       footSecurity: 'セキュリティと導入形態',
       proof1: '元トヨタ設計主任エンジニアが開発（10年以上・特許14件）',
-      proof2: '自動車のハードウェア設計者100名以上へのインタビュー',
+      proof2: 'ハードウェア設計者100名以上へのインタビュー',
       proof3: '日米の自動車OEM・Tier 1サプライヤーと協働',
       proofMore: '実績を見る →',
       secT: '設計データは、貴社の環境から出しません。',
