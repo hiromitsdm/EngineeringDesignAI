@@ -301,6 +301,7 @@
     }
     html[lang="ja"] .hero-copy h1 { font-size: clamp(32px, 4vw, 48px); }   /* 「設計するすべての部品に、」 stays on one line */
     .hero-copy .hero-actions { justify-content: flex-start; }
+    .hero-eyebrow .eb-br { display: none; }   /* EN label splits into 2 lines on phones only */
     /* EN label in sentence case so it fits one line in the left column (JA already does) */
     @media (min-width: 768px) {
       html:not([lang="ja"]) .hero-eyebrow { text-transform: none; letter-spacing: 0.1px; font-size: 12.5px; white-space: nowrap; }
@@ -1288,8 +1289,15 @@
       .nav-links { display: none; }
       #hero { min-height: 70vh; padding: 64px 20px 48px; }
       h1 { font-size: clamp(28px, 7.6vw, 40px); }   /* "Every part you design," stays on one line */
-      html[lang="ja"] #hero h1 { font-size: 32px; }   /* = section h2 on phones; 「設計するすべての部品に、」 may wrap below ~390px */
-      .hero-eyebrow { font-size: 10.5px; letter-spacing: 0.6px; padding: 6px 14px; text-align: left; }
+      /* JA headline on 2 lines: 「設計するすべての部品に、」 (≈12.2em) fills the width (viewport − 2×20px padding) */
+      html[lang="ja"] #hero h1 { font-size: min(32px, calc((100vw - 40px) / 12.3)); }
+      .hero-eyebrow { display: inline-block; font-size: 10.5px; letter-spacing: 0.6px; padding: 6px 14px; text-align: left; line-height: 1.5; }
+      /* JA label on one line, sized to the screen */
+      html[lang="ja"] .hero-eyebrow { white-space: nowrap; letter-spacing: 0; padding: 6px 12px; font-size: min(11px, calc((100vw - 64px) / 31)); }
+      /* EN label: "Startup from MIT" / rest on the next line, each one line */
+      html:not([lang="ja"]) .hero-eyebrow { white-space: nowrap; text-transform: none; letter-spacing: 0.1px; padding: 6px 12px; font-size: min(12px, calc((100vw - 64px) / 27.5)); }
+      .hero-eyebrow .eb-dot { display: none; }
+      .hero-eyebrow .eb-br { display: inline; }
       .nav-logo-img { height: 36px; margin-left: -5px; }
       nav { height: 56px; }
       .hero-copy h1 { font-size: clamp(32px, 4vw, 48px); }   /* = section h2 on phones too (32px) */
@@ -1397,7 +1405,7 @@
     </div>
     <div class="hero-grid">
     <div class="hero-copy">
-    <div class="hero-eyebrow" data-i18n="heroEyebrow">Startup from MIT · Institutional Knowledge Platform for Engineering Design</div>
+    <div class="hero-eyebrow" data-i18n="heroEyebrow">Startup from MIT<span class="eb-dot"> · </span><br class="eb-br"/>Institutional Knowledge Platform for Engineering Design</div>
     <h1 data-i18n="heroH1">
       Every part you design,<br/>
       <span class="accent">with your experts&rsquo; know-how.</span>
