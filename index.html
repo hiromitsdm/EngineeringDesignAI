@@ -213,7 +213,24 @@
       padding: 56px 24px 60px;
       background-color: var(--navy);
       color: var(--ink-dark);
+      position: relative;
+      isolation: isolate;   /* keeps the background layer behind the hero content only */
+      overflow: hidden;
     }
+
+    /* Hero background: factory footage (or its poster) under a navy overlay.
+       --hero-overlay-opacity is the one knob: 0.65 (more footage) … 0.85 (more navy). */
+    #hero { --hero-overlay-opacity: 0.75; }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--navy) url("video/hero-poster.jpg") center / cover no-repeat;
+    }
+    .hero-bg::after { content: ''; position: absolute; inset: 0; background: var(--navy); opacity: var(--hero-overlay-opacity); }
+    .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 767px) { .hero-video { display: none; } }   /* phones: poster only */
 
     #hero :focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
 
@@ -1346,6 +1363,10 @@
 
   <!-- HERO -->
   <section id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <!-- src is attached after page load by script (1080p ≥1024px, 720p 768–1023px, none below 768px or with reduced motion) -->
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+    </div>
     <div class="hero-grid">
     <div class="hero-copy">
     <div class="hero-eyebrow" data-i18n="heroEyebrow">Startup from MIT · Institutional Knowledge Platform for Engineering Design</div>
@@ -2027,6 +2048,32 @@
       };
     })();
     mqSetLang('en');
+
+    // ── HERO BACKGROUND VIDEO: pick a file by width after load; poster only on phones / reduced motion ──
+    (function () {
+      const v = document.querySelector('.hero-video');
+      if (!v) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let onScreen = true;
+      function pick() {
+        if (reduce.matches || window.innerWidth < 768) return null;
+        return window.innerWidth >= 1024 ? 'video/hero-loop-1080.mp4' : 'video/hero-loop-720.mp4';
+      }
+      function apply() {
+        const src = pick();
+        if (!src) {
+          if (v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); }   // back to the poster
+          return;
+        }
+        if (v.getAttribute('src') !== src) v.src = src;
+        if (onScreen) v.play().catch(() => {}); else v.pause();
+      }
+      const start = () => { apply(); new IntersectionObserver(es => { onScreen = es[0].isIntersecting; apply(); }).observe(v.parentElement); };
+      if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+      let t = null;
+      window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(apply, 250); });
+      if (reduce.addEventListener) reduce.addEventListener('change', apply);
+    })();
 
     // ── SYSTEM DIAGRAM: pause the loop while it is off screen ──
     (function () {
