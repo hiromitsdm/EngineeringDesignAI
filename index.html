@@ -96,7 +96,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 0 32px;
-      height: 52px;
+      height: 64px;
       position: sticky;
       top: 0;
       background: rgba(255, 255, 255, 0.8);
@@ -111,42 +111,10 @@
       border-bottom-color: rgba(0, 35, 63, 0.3);
     }
 
-    .nav-logo {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-    }
-
-    .nav-logo-text {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 17px;
-      letter-spacing: -0.3px;
-      color: var(--ink);
-      white-space: nowrap;
-      will-change: opacity;
-    }
-
-    .nav-logo-text span { color: var(--navy); }
-
-    .nav-logo-mark {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--navy);
-      opacity: 0;
-      line-height: 0;
-      will-change: opacity;
-    }
-
-    .nav-logo-mark svg,
-    .nav-logo-mark img {
-      height: 22px;
-      width: auto;
-      display: block;
-    }
+    /* Full logo (mark + wordmark), always visible. The PNG has ~13% padding top/bottom,
+       so a 44px image shows a ~32px-tall logo. */
+    .nav-logo { display: inline-flex; align-items: center; text-decoration: none; }
+    .nav-logo-img { height: 44px; width: auto; display: block; margin-left: -6px; }
 
     .nav-right {
       display: flex;
@@ -293,10 +261,22 @@
 
     h1 .accent { color: var(--blue-bright); }
 
-    /* EN headline: keep it to two lines (break at the <br/>) where there is room */
-    @media (min-width: 1024px) {
-      html:not([lang="ja"]) #hero h1 { max-width: none; white-space: nowrap; font-size: clamp(40px, 4.6vw, 56px); }
+    /* Two-column hero (desktop): copy left, product mockup right */
+    .hero-grid {
+      width: 100%;
+      max-width: 1152px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 64px;
+      align-items: center;
+      text-align: left;
     }
+    .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+    .hero-copy h1 { font-size: clamp(36px, 3.5vw, 50px); max-width: none; }
+    html[lang="ja"] .hero-copy h1 { font-size: clamp(30px, 2.9vw, 42px); }   /* 「設計するすべての部品に、」 stays on one line */
+    .hero-copy .hero-actions { justify-content: flex-start; }
+    .hero-copy .proof-strip a { align-self: flex-start; }
+    .hero-visual { min-width: 0; }
 
     .hero-sub {
       font-family: var(--font-text);
@@ -380,9 +360,9 @@
     .hero-stats {
       display: flex;
       gap: 0;
-      margin-top: 48px;
+      margin-top: 64px;
       width: 100%;
-      max-width: 760px;   /* same width as the question box */
+      max-width: 1152px;   /* full-width row under both hero columns */
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: var(--r-xl);
       overflow: hidden;
@@ -425,8 +405,7 @@
     /* ── HERO QUESTION BOX (.mq-): example question → sources checked → cited answer ── */
     .mq-box {
       width: 100%;
-      max-width: 760px;
-      margin-top: 40px;
+      margin-top: 0;
       background: var(--bg-white);
       color: var(--ink);
       border-radius: var(--r-xl);
@@ -437,7 +416,8 @@
     }
     .mq-input { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--bg-light); }
     .mq-input > svg { color: var(--text-2); flex: none; }
-    .mq-q { flex: 1; min-width: 0; font-family: var(--font-text); font-size: 17px; line-height: 1.4; color: var(--ink); }
+    .mq-box { padding: 24px; }
+    .mq-q { flex: 1; min-width: 0; font-family: var(--font-text); font-size: 18px; line-height: 1.4; color: var(--ink); }
     .mq-caret { display: inline-block; width: 2px; height: 1.1em; background: var(--navy); margin-left: 2px; vertical-align: -0.18em; animation: mq-blink 1s steps(1) infinite; }
     .mq-send { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); flex: none; }
     .mq-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -458,7 +438,7 @@
     .mq-card-title { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--navy); }
     .mq-card-note { font-size: 12px; color: var(--text-2); white-space: nowrap; }
     .mq-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
-    .mq-line span:first-child { flex: 1 1 360px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+    .mq-line span:first-child { flex: 1 1 240px; font-size: 15px; line-height: 1.5; color: var(--ink); }
     .mq-tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 6px; background: #e8eef6; color: #1d3a5c; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; }
     .mq-nav { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
     .mq-nav button { width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
@@ -508,6 +488,7 @@
 
     /* what the engineer does: outside the cards, arrow into ① / ② */
     .sd-act { display: flex; flex-direction: column; align-items: center; }
+    .sd-mtag { display: none; }
     .sd-p1 { grid-area: p1; } .sd-p2 { grid-area: p2; }
     .sd-act-box { padding: 10px 24px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 12px; background: rgba(255, 255, 255, 0.06); font-size: 16px; color: var(--ink-dark); white-space: nowrap; }
     .sd-act-box b { font-weight: 700; }
@@ -1202,51 +1183,51 @@
 
     /* ── FOOTER ── */
     footer {
-      padding: 36px 32px;
+      padding: 80px 32px 32px;
+      background: var(--bg-dark);   /* dark navy — bookends the Vision section */
+      border-top: 1px solid var(--border-dark);
+      font-family: var(--font-text);
+    }
+
+    .footer-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .footer-brand img { height: 36px; width: auto; display: block; }
+    .footer-tagline { margin-top: 18px; max-width: 300px; font-size: 14px; line-height: 1.55; color: var(--text-dark-2); }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 18px;
+    }
+    html[lang="ja"] .footer-col h4 { letter-spacing: 0.1em; }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { font-size: 14px; color: var(--text-dark-2); text-decoration: none; transition: color 0.15s; }
+    .footer-col a:hover { color: var(--ink-dark); }
+
+    .footer-bottom {
+      max-width: 1152px;
+      margin: 64px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 16px;
-      background: var(--bg-dark);   /* dark navy — bookends the Vision section */
-      border-top: 1px solid var(--border-dark);
     }
-
-    .footer-logo {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 16px;
-      color: var(--ink-dark);
-      letter-spacing: -0.2px;
-    }
-
-    .footer-logo span { color: var(--blue-bright); }
-
-    .footer-logo img { height: 28px; width: auto; display: block; }
-
-    .footer-copy {
-      font-family: var(--font-text);
-      font-size: 13px;
-      color: var(--text-dark-2);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .footer-links a {
-      font-family: var(--font-text);
-      font-size: 13px;
-      color: var(--text-dark-2);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    .footer-links a:hover { color: var(--ink-dark); }
+    .footer-copy { font-size: 13px; color: var(--text-dark-2); }
+    .footer-social { display: inline-flex; color: var(--text-dark-2); transition: color 0.15s; }
+    .footer-social:hover { color: var(--ink-dark); }
+    .footer-social svg { width: 20px; height: 20px; display: block; }
 
     /* ── SCROLL REVEAL ── */
     .reveal {
@@ -1262,6 +1243,8 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 760px; }
+      .hero-stats { max-width: 760px; margin-top: 48px; }
       .news-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -1271,14 +1254,18 @@
       #hero { min-height: 70vh; padding: 64px 20px 48px; }
       h1 { font-size: clamp(28px, 7.6vw, 40px); }   /* "Every part you design," stays on one line */
       html[lang="ja"] #hero h1 { font-size: clamp(24px, 7.2vw, 36px); }
-      .hero-eyebrow { font-size: 10.5px; letter-spacing: 0.6px; padding: 6px 14px; text-align: center; }
+      .hero-eyebrow { font-size: 10.5px; letter-spacing: 0.6px; padding: 6px 14px; text-align: left; }
+      .nav-logo-img { height: 36px; margin-left: -5px; }
+      nav { height: 56px; }
+      .hero-copy h1 { font-size: clamp(28px, 7.6vw, 40px); }   /* JA size: html[lang="ja"] #hero h1 below */
       .hero-eyebrow::before { display: none; }
       .hero-stats { flex-direction: column; }
+      .value-desc br { display: none; }   /* JA line breaks are for desktop widths only */
       .proof-strip { flex-direction: column; gap: 8px; font-size: 13px; }
       .proof-strip > span { align-items: flex-start; text-align: left; text-wrap: balance; }
       html[lang="ja"] .proof-strip { font-size: 12.5px; }
       .proof-strip svg { margin-top: 2px; }
-      .mq-box { margin-top: 32px; padding: 14px; }
+      .mq-box { padding: 14px; }
       .mq-input { padding: 0 12px; gap: 10px; }
       .mq-q { font-size: 15px; }
       .mq-card, .mq-skel { padding: 14px; gap: 10px; }
@@ -1290,13 +1277,14 @@
       .mq-chips { gap: 6px; }
       .mq-card-head { flex-direction: column; align-items: flex-start; gap: 4px; }
       .product-video { margin-top: 40px; }
-      .sd { margin-top: 40px; padding: 28px 18px 24px; grid-template-columns: 1fr; grid-template-areas: "p1" "c1" "ca1" "tools" "p2" "c2" "cb2" "plat"; }
-      .sd-cb1 { display: none; }
-      /* tools belong to ① (they feed it from below); clear break before ② */
-      .sd-tools { border: 1px dashed rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 14px 12px 16px; }
-      .sd-p2 { margin-top: 44px; }
+      .sd { margin-top: 40px; padding: 28px 18px 24px; grid-template-columns: 1fr; grid-template-areas: "tools" "ca1" "c1" "cb1" "plat" "cb2" "c2"; }
+      /* phones: one vertical flow. Tools ↓ ①; ③ ↑ feeds ①; ② ↑ is captured into ③. Action labels move inside the cards. */
+      .sd-act { display: none; }
+      .sd-mtag { display: inline-block; align-self: flex-start; margin-bottom: 10px; padding: 4px 12px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 8px; font-size: 13px; color: var(--ink-dark); }
+      .sd-mtag b { font-weight: 700; }
+      .sd-cb2 i { animation-name: sd-up; }
       .sd-chip i { display: none; }
-      .sd-conn.sd-ca1 i, .sd-conn.sd-ca1 i:nth-child(2) { display: block; animation: sd-up 2s linear infinite; }
+      .sd-conn.sd-ca1 i, .sd-conn.sd-ca1 i:nth-child(2) { display: block; animation: sd-down 2s linear infinite; }
       .sd-conn.sd-ca1 i:nth-child(2) { animation-delay: 1s; }
       .sd-tools .sd-chips { flex-direction: row; margin-right: 0; }
       .sd-tools .sd-chip { border-radius: var(--r-pill); }
@@ -1309,6 +1297,7 @@
       .sd-plat { grid-template-columns: 1fr; padding: 22px 20px; }
       .sd-title, .sd-card .sd-title { font-size: 19px; white-space: normal; }
       .sd-plat .sd-title { font-size: 20px; }
+      html[lang="ja"] .sd-plat .sd-title { font-size: 18px; word-break: keep-all; }   /* breaks only at the <wbr> phrase points */
       .stat-item { border-right: none; border-bottom: 1px solid var(--border-soft); }
       .stat-item:last-child { border-bottom: none; }
       .section { padding: 72px 20px; }
@@ -1323,7 +1312,10 @@
       .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
       .form-row { grid-template-columns: 1fr; }
       #contact { padding: 72px 20px; }
-      footer { padding: 24px 20px; flex-direction: column; text-align: center; }
+      footer { padding: 56px 20px 24px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { margin-top: 44px; }
       .demo-form { padding: 24px; }
     }
   </style>
@@ -1332,11 +1324,8 @@
 
   <!-- NAV -->
   <nav>
-    <a href="#" class="nav-logo" id="navLogo">
-      <span class="nav-logo-text">Metis</span>
-      <span class="nav-logo-mark" aria-hidden="true">
-        <img src="Metis_logo-04.png" alt="Metis" height="22"/>
-      </span>
+    <a href="#" class="nav-logo" aria-label="Metis home">
+      <img class="nav-logo-img" src="Metis_logo-01.png" alt="Metis" width="127" height="44"/>
     </a>
     <div class="nav-right">
       <ul class="nav-links">
@@ -1357,6 +1346,8 @@
 
   <!-- HERO -->
   <section id="hero">
+    <div class="hero-grid">
+    <div class="hero-copy">
     <div class="hero-eyebrow" data-i18n="heroEyebrow">Startup from MIT · Institutional Knowledge Platform for Engineering Design</div>
     <h1 data-i18n="heroH1">
       Every part you design,<br/>
@@ -1366,6 +1357,14 @@
       <a href="#contact" class="btn-primary" data-i18n="ctaDemo">Request a Demo</a>
       <a href="#product" class="btn-secondary" data-i18n="ctaHow">See How It Works</a>
     </div>
+    <p class="proof-strip" aria-label="Proof points">
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof1">Built by a former Toyota design release engineer (10+ years, 14 patents)</span></span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof2">100+ interviews with automotive design engineers</span></span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof3">Working with OEMs and Tier 1 suppliers in the US and Japan</span></span>
+      <a href="#traction" data-i18n="proofMore">See traction →</a>
+    </p>
+    </div>
+    <div class="hero-visual">
     <!-- Animated example question → cited answer. Strings live in MQ_CONTENT (script below). -->
     <div class="mq-box">
       <div class="mq-input">
@@ -1378,12 +1377,8 @@
       <div class="mq-stage" id="mq-stage"></div>
       <div class="mq-nav" id="mq-nav" role="group"></div>
     </div>
-    <p class="proof-strip" aria-label="Proof points">
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof1">Built by a former Toyota design release engineer (10+ years, 14 patents)</span></span>
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof2">100+ interviews with automotive design engineers</span></span>
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof3">Working with OEMs and Tier 1 suppliers in the US and Japan</span></span>
-      <a href="#traction" data-i18n="proofMore">See traction →</a>
-    </p>
+    </div>
+    </div>
     <div class="hero-stats">
       <div class="stat-item">
         <div class="value-title" data-i18n="val1T">Faster design cycle<br/>with fewer errors</div>
@@ -1462,10 +1457,12 @@
         <div class="sd-act sd-p1" aria-hidden="true"><div class="sd-act-box" data-i18n="sd1Tag"><b>Ask</b> while designing</div></div>
         <div class="sd-act sd-p2" aria-hidden="true"><div class="sd-act-box" data-i18n="sd2Tag"><b>Design</b> as usual</div></div>
         <div class="sd-card sd-c1" aria-hidden="true">
+          <div class="sd-mtag" data-i18n="sd1Tag"><b>Ask</b> while designing</div>
           <div class="sd-title"><span class="sd-num">1</span><span data-i18n="sd1T">Just-in-time retrieval &amp; generation</span></div>
           <div class="sd-desc" data-i18n="sd1D">The right knowledge, with sources, for the part you are designing.</div>
         </div>
         <div class="sd-card sd-c2" aria-hidden="true">
+          <div class="sd-mtag" data-i18n="sd2Tag"><b>Design</b> as usual</div>
           <div class="sd-title"><span class="sd-num">2</span><span data-i18n="sd2T">Engineering know-how, captured</span></div>
           <div class="sd-desc" data-i18n="sd2D">The reasoning behind design decisions is kept, without extra work.</div>
         </div>
@@ -1730,14 +1727,42 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-logo"><img src="Metis_logo-02.png" alt="Metis" height="28"/></div>
-    <ul class="footer-links">
-      <li><a href="security/" data-i18n="footSecurity">Security &amp; deployment</a></li>
-      <li><a href="compare/copilot/" data-i18n="footCopilot">Metis vs. Microsoft 365 Copilot</a></li>
-      <li><a href="compare/glean/" data-i18n="footGlean">Metis vs. Glean</a></li>
-      <li><a href="mailto:hiro@metistec.ai" data-i18n="footContact">Contact</a></li>
-    </ul>
-    <div class="footer-copy" data-i18n="footCopy">© 2026 Metis Technologies, Inc. All rights reserved.</div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="Metis_logo-02.png" alt="Metis" width="104" height="36"/>
+        <p class="footer-tagline" data-i18n="footTagline">Institutional Knowledge Platform for Engineering Design</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footColProduct">Product</h4>
+        <ul>
+          <li><a href="#product" data-i18n="navProduct">Product</a></li>
+          <li><a href="security/" data-i18n="footSecurity">Security &amp; deployment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footColResources">Resources</h4>
+        <ul>
+          <li><a href="compare/copilot/" data-i18n="footCopilot">Metis vs. Microsoft 365 Copilot</a></li>
+          <li><a href="compare/glean/" data-i18n="footGlean">Metis vs. Glean</a></li>
+          <li><a href="#news" data-i18n="navNews">News</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footColCompany">Company</h4>
+        <ul>
+          <li><a href="#team" data-i18n="navTeam">Team</a></li>
+          <li><a href="#traction" data-i18n="navTraction">Traction</a></li>
+          <li><a href="mailto:hiro@metistec.ai" data-i18n="footContact">Contact</a></li>
+          <li><a href="#contact" data-i18n="navCta">Request Demo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-i18n="footCopy">© 2026 Metis Technologies, Inc. All rights reserved.</div>
+      <a class="footer-social" href="https://www.linkedin.com/company/metistechnologies/" target="_blank" rel="noopener" aria-label="Metis on LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+    </div>
   </footer>
 
   <script>
@@ -1749,9 +1774,9 @@
       heroH1: '設計するすべての部品に、<br/><span class="accent">熟練設計者の知見を。</span>',
       ctaDemo: 'デモを申し込む', ctaHow: 'プロダクトを見る',
       val1T: 'ミスの少ない<br/>速い設計サイクル',
-      val1D: '設計中に必要な基準や過去知見が提示され、後工程での高コストな設計変更を未然に防ぎます。',
+      val1D: '設計中に必要な基準や過去知見が提示され、<br/>後工程での高コストな設計変更を未然に防ぎます。',
       val2T: '熟練者が去る前に<br/>知見を蓄積',
-      val2D: '経験豊富なエンジニアの暗黙知を捉えて構造知に変え、企業の資産として残します。',
+      val2D: '経験豊富なエンジニアの暗黙知を捉えて構造知に変え、<br/>企業の資産として残します。',
       pEyebrow: '課題',
       pH2: '企業内の設計情報が<br/>至る所に点在。',
       pLead1: '自動車、コンシューマーエレクトロニクス、航空宇宙などのハードウェア設計者たちは、毎日のかなりの時間を非正味業務に費やしています。PLMシステム、共有ドライブ、古いPDF、属人的な記憶等、企業内のあらゆる場所に散らばった知見を探し回りながら、CADでの設計業務を行なっています。',
@@ -1830,8 +1855,10 @@
       sd1Tag: '設計しながら<b>質問</b>', sd1T: 'ジャストインタイムの知見検索＆生成', sd1D: '設計中の部品に必要な知見を、出典付きで。',
       sd2Tag: 'いつも通り<b>設計</b>', sd2T: '設計の知見を自動で記録', sd2D: '設計判断の理由が、追加の手間なく残ります。',
       sdFeeds: 'すべての回答に反映', sdSaved: '自動で蓄積',
-      sd3T: 'エンジニアリングデザインのための組織知プラットフォーム', sd3D: '人やサプライヤーが替わっても、知見は会社に残る。',
+      sd3T: 'エンジニアリングデザイン<wbr>のための<wbr>組織知プラットフォーム', sd3D: '人やサプライヤーが替わっても、知見は会社に残る。',
       sdLoop: '設計のたびに、答えが豊かになる',
+      footTagline: 'エンジニアリングデザインのための組織知プラットフォーム',
+      footColProduct: 'プロダクト', footColResources: 'リソース', footColCompany: '会社',
       footCopy: '© 2026 Metis Technologies, Inc. All rights reserved.'
     };
 
@@ -2098,23 +2125,6 @@
       document.getElementById('formSuccess').classList.add('show');
     }
 
-    // Nav logo: wordmark → DF mark as you scroll
-    (function () {
-      const navLogo  = document.getElementById('navLogo');
-      if (!navLogo) return;
-      const logoText = navLogo.querySelector('.nav-logo-text');
-      const logoMark = navLogo.querySelector('.nav-logo-mark');
-      const START = 40, END = 200;
-
-      function update() {
-        const p = Math.max(0, Math.min(1, (window.scrollY - START) / (END - START)));
-        logoText.style.opacity = String(1 - p);
-        logoMark.style.opacity = String(p);
-      }
-
-      window.addEventListener('scroll', update, { passive: true });
-      update();
-    })();
   </script>
 </body>
 </html>
