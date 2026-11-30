@@ -97,6 +97,12 @@
 
 .cmp-table thead th.is-metis { color: var(--navy); }
 
+/* Logos in the "At a glance" header row (optically matched to the Metis logo) */
+.cmp-table thead th { vertical-align: middle; }
+.cmp-logo { display: block; height: 24px; width: auto; }
+.cmp-logo-glean { height: 26px; }   /* "g" descender makes the wordmark read smaller */
+.cmp-logo-metis { height: 32px; margin: -5px 0 -5px -4px; }   /* PNG has ~13% padding top/bottom */
+
 .cmp-table tbody th {
   width: 22%;
   font-weight: 600;
