@@ -220,7 +220,7 @@
 
     /* Hero background: factory footage (or its poster) under a navy overlay.
        --hero-overlay-opacity is the one knob: 0.65 (more footage) … 0.85 (more navy). */
-    #hero { --hero-overlay-opacity: 0.75; --hero-overlay-mobile: 0.65; }
+    #hero { --hero-overlay-opacity: 0.75; --hero-overlay-mobile: 0.72; }
     .hero-bg {
       position: absolute;
       inset: 0;
@@ -242,6 +242,9 @@
           rgba(0, 35, 63, var(--hero-overlay-mobile)) 70vw,
           var(--navy) 100vw);
       }
+      /* headline over the photo: lighter blue + soft shadow so line 2 stays legible on bright metal */
+      #hero h1 .accent { color: #8fcbff; }
+      #hero h1 { text-shadow: 0 1px 3px rgba(0, 18, 36, 0.7), 0 0 24px rgba(0, 18, 36, 0.6); }
     }
 
     #hero :focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
