@@ -230,7 +230,6 @@
     }
     .hero-bg::after { content: ''; position: absolute; inset: 0; background: var(--navy); opacity: var(--hero-overlay-opacity); }
     .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    @media (max-width: 767px) { .hero-video { display: none; } }   /* phones: poster only */
 
     #hero :focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
 
@@ -1369,7 +1368,7 @@
   <!-- HERO -->
   <section id="hero">
     <div class="hero-bg" aria-hidden="true">
-      <!-- src is attached after page load by script (1080p ≥1024px, 720p 768–1023px, none below 768px or with reduced motion) -->
+      <!-- src is attached after page load by script (1080p ≥1024px, 720p 768–1023px, 540p on phones; none with reduced motion) -->
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="hero-grid">
@@ -2054,15 +2053,16 @@
     })();
     mqSetLang('en');
 
-    // ── HERO BACKGROUND VIDEO: pick a file by width after load; poster only on phones / reduced motion ──
+    // ── HERO BACKGROUND VIDEO: pick a file by width after load; poster only with reduced motion ──
     (function () {
       const v = document.querySelector('.hero-video');
       if (!v) return;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       let onScreen = true;
       function pick() {
-        if (reduce.matches || window.innerWidth < 768) return null;
-        return window.innerWidth >= 1024 ? 'video/hero-loop-1080.mp4' : 'video/hero-loop-720.mp4';
+        if (reduce.matches) return null;
+        const w = window.innerWidth;
+        return w >= 1024 ? 'video/hero-loop-1080.mp4' : w >= 768 ? 'video/hero-loop-720.mp4' : 'video/hero-loop-540.mp4';
       }
       function apply() {
         const src = pick();
