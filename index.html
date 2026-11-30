@@ -220,7 +220,7 @@
 
     /* Hero background: factory footage (or its poster) under a navy overlay.
        --hero-overlay-opacity is the one knob: 0.65 (more footage) … 0.85 (more navy). */
-    #hero { --hero-overlay-opacity: 0.75; }
+    #hero { --hero-overlay-opacity: 0.75; --hero-overlay-mobile: 0.65; }
     .hero-bg {
       position: absolute;
       inset: 0;
@@ -230,6 +230,19 @@
     }
     .hero-bg::after { content: ''; position: absolute; inset: 0; background: var(--navy); opacity: var(--hero-overlay-opacity); }
     .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* Phones: a tall, narrow hero would crop the 16:9 video to an unreadable slice, so show a square still
+       of the body-in-white welding cell (frame at 5.25s) across the top, fading into navy below. */
+    @media (max-width: 767px) {
+      .hero-video { display: none; }
+      .hero-bg { background: var(--navy) url("video/hero-mobile.jpg") center top / 100% auto no-repeat; }
+      .hero-bg::after {
+        opacity: 1;
+        background: linear-gradient(to bottom,
+          rgba(0, 35, 63, var(--hero-overlay-mobile)) 0,
+          rgba(0, 35, 63, var(--hero-overlay-mobile)) 70vw,
+          var(--navy) 100vw);
+      }
+    }
 
     #hero :focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
 
@@ -1400,7 +1413,7 @@
   <!-- HERO -->
   <section id="hero">
     <div class="hero-bg" aria-hidden="true">
-      <!-- src is attached after page load by script (1080p ≥1024px, 720p 768–1023px, 540p on phones; none with reduced motion) -->
+      <!-- src is attached after page load by script (1080p ≥1024px, 720p 768–1023px; phones and reduced motion show a still) -->
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="hero-grid">
@@ -2092,9 +2105,9 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       let onScreen = true;
       function pick() {
-        if (reduce.matches) return null;
         const w = window.innerWidth;
-        return w >= 1024 ? 'video/hero-loop-1080.mp4' : w >= 768 ? 'video/hero-loop-720.mp4' : 'video/hero-loop-540.mp4';
+        if (reduce.matches || w < 768) return null;   // phones: still image (see .hero-bg)
+        return w >= 1024 ? 'video/hero-loop-1080.mp4' : 'video/hero-loop-720.mp4';
       }
       function apply() {
         const src = pick();
