@@ -218,7 +218,7 @@
       overflow: hidden;
     }
 
-    /* Hero background: factory footage (or its poster) under a navy overlay.
+    /* Hero background: v6 loop (CAD → drawings → body assembly → road) or its poster, under a navy overlay.
        --hero-overlay-opacity is the one knob: 0.65 (more footage) … 0.85 (more navy). */
     #hero { --hero-overlay-opacity: 0.75; --hero-overlay-mobile: 0.72; }
     .hero-bg {
@@ -226,22 +226,21 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: var(--navy) url("video/hero-poster.jpg") center / cover no-repeat;
+      background: var(--navy) url("video/hero-poster-v6.jpg") center / cover no-repeat;
     }
-    .hero-bg::after { content: ''; position: absolute; inset: 0; background: var(--navy); opacity: var(--hero-overlay-opacity); }
+    .hero-bg::after { content: ''; position: absolute; inset: 0; background: var(--navy); opacity: var(--hero-overlay-opacity); transition: opacity 0.8s ease; }
+    /* The engineering-drawings scene (≈4.0–11.2s) is pale, low-contrast paper: lighter navy + more contrast
+       while it is on screen, so the drawings read. Toggled by the video script. */
+    #hero { --hero-overlay-drawings: 0.62; }
+    .hero-video { transition: filter 0.8s ease; }
+    .hero-bg.is-drawings::after { opacity: var(--hero-overlay-drawings); }
+    .hero-bg.is-drawings .hero-video { filter: contrast(1.4); }
     .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    /* Phones: a tall, narrow hero would crop the 16:9 video to an unreadable slice, so show a square still
-       of the body-in-white welding cell (frame at 5.25s) across the top, fading into navy below. */
+    /* Phones: no video; the v6 poster (engineer at a CAD desk) fills the hero, centred toward keyboard + hands */
     @media (max-width: 767px) {
       .hero-video { display: none; }
-      .hero-bg { background: var(--navy) url("video/hero-mobile.jpg") center top / 100% auto no-repeat; }
-      .hero-bg::after {
-        opacity: 1;
-        background: linear-gradient(to bottom,
-          rgba(0, 35, 63, var(--hero-overlay-mobile)) 0,
-          rgba(0, 35, 63, var(--hero-overlay-mobile)) 70vw,
-          var(--navy) 100vw);
-      }
+      .hero-bg { background-position: 72% center; }
+      .hero-bg::after { opacity: var(--hero-overlay-mobile); }
       /* headline over the photo: lighter blue + soft shadow so line 2 stays legible on bright metal */
       #hero h1 .accent { color: #8fcbff; }
       #hero h1 { text-shadow: 0 1px 3px rgba(0, 18, 36, 0.7), 0 0 24px rgba(0, 18, 36, 0.6); }
@@ -298,30 +297,46 @@
       width: 100%;
       max-width: 1400px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 668px;   /* fixed chat-box width: example questions stay on one line */
+      --mq-w: clamp(500px, calc(100vw - 762px), 668px);   /* chat box: 668px on wide screens, narrower on laptops */
+      grid-template-columns: minmax(0, 1fr) var(--mq-w);
       gap: 40px;
       align-items: center;
       text-align: left;
     }
     .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
     .hero-copy h1 { font-size: clamp(32px, 4vw, 48px); max-width: none; }   /* same size as section headings (h2) */
-    /* Side by side only where the 48px headline's line 2 (≈658px) fits beside the 668px chat box */
-    @media (min-width: 1430px) {
-      #hero { padding-left: 32px; padding-right: 32px; }
-      html:not([lang="ja"]) .hero-copy h1 { white-space: nowrap; }
-      /* keep every answer line (incl. the long seal-gap one) on one line beside its tag */
+    /* Side by side from 1024px (copy left, chat box right). The headline is 48px (= section h2) where it fits;
+       on smaller laptops it scales down with the left column (min 36px EN / 32px JA). */
+    @media (min-width: 1024px) {
+      #hero { padding-left: 32px; padding-right: 32px; padding-top: 32px; padding-bottom: 32px; }
+      /* compact value cards so both are visible on the first screen of a 13" laptop (≈1250×680) */
+      #hero .hero-stats { margin-top: 24px; }
+      #hero .stat-item { padding: 16px 28px; }
+      #hero .value-title { font-size: 19px; }
+      #hero .value-title br { display: none; }
+      #hero .value-desc { margin-top: 4px; font-size: 13.5px; line-height: 1.5; }
+      #hero .mq-box { padding: 18px; }
+      #hero .mq-chips { margin-top: 10px; gap: 6px; }
+      #hero .mq-stage { margin-top: 12px; }
+      .hero-copy h1 { font-size: clamp(36px, calc((min(100vw, 1464px) - 104px - var(--mq-w)) / 13.8), 48px); }
+      html[lang="ja"] #hero .hero-copy h1 { font-size: clamp(32px, calc((min(100vw, 1464px) - 104px - var(--mq-w)) / 13.2), 48px); }
       #hero .mq-card { padding: 16px; }
       #hero .mq-line { gap: 6px 10px; }
       #hero .mq-line span:first-child { font-size: 14px; }
       #hero .mq-tag { padding: 0 6px; }
     }
-    html[lang="ja"] .hero-copy h1 { font-size: clamp(32px, 4vw, 48px); }   /* 「設計するすべての部品に、」 stays on one line */
+    /* keep the EN headline on 2 lines wherever the fitted size allows it */
+    @media (min-width: 1200px) { html:not([lang="ja"]) .hero-copy h1 { white-space: nowrap; } }
+    /* narrower laptops: slightly smaller question text so questions still fit the narrower box */
+    @media (min-width: 1024px) and (max-width: 1429px) { #hero .mq-q { font-size: 15px; } }
+    html[lang="ja"] .hero-copy h1 { font-size: clamp(32px, 4vw, 48px); }
     .hero-copy .hero-actions { justify-content: flex-start; }
     .hero-eyebrow .eb-br { display: none; }   /* EN label splits into 2 lines on phones only */
     /* EN label in sentence case so it fits one line in the left column (JA already does) */
     @media (min-width: 768px) {
       html:not([lang="ja"]) .hero-eyebrow { text-transform: none; letter-spacing: 0.1px; font-size: 12.5px; white-space: nowrap; }
     }
+    @media (min-width: 1024px) and (max-width: 1259px) { #hero .hero-eyebrow { white-space: normal; } }   /* narrow left column */
     .hero-copy .proof-strip a { align-self: flex-start; }
     .hero-visual { min-width: 0; }
 
@@ -1289,8 +1304,8 @@
     }
 
     /* ── RESPONSIVE ── */
-    /* Below 1430px the 48px headline and the chat box don't fit side by side: stack instead */
-    @media (max-width: 1429px) {
+    /* Below 1024px: stack (copy first, chat box below) */
+    @media (max-width: 1023px) {
       .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 760px; }
       .hero-stats { max-width: 760px; margin-top: 48px; }
       .value-desc br { display: none; }   /* manual line breaks only where the cards are wide enough */
@@ -1416,8 +1431,8 @@
   <!-- HERO -->
   <section id="hero">
     <div class="hero-bg" aria-hidden="true">
-      <!-- src is attached after page load by script (1080p ≥1024px, 720p 768–1023px; phones and reduced motion show a still) -->
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+      <!-- src is attached after page load by script (v6: 1080p ≥1024px, 720p 768–1023px; phones and reduced motion show the poster) -->
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster-v6.jpg" aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="hero-grid">
     <div class="hero-copy">
@@ -1454,11 +1469,11 @@
     </div>
     <div class="hero-stats">
       <div class="stat-item">
-        <div class="value-title" data-i18n="val1T">Faster design cycle<br/>with fewer errors</div>
+        <div class="value-title" data-i18n="val1T">Faster design cycle <br/>with fewer errors</div>
         <div class="value-desc" data-i18n="val1D">The right standards and lessons learned surface while engineers design,<br/>catching issues before costly late-stage changes.</div>
       </div>
       <div class="stat-item">
-        <div class="value-title" data-i18n="val2T">Accumulate knowledge<br/>before experts leave</div>
+        <div class="value-title" data-i18n="val2T">Accumulate knowledge <br/>before experts leave</div>
         <div class="value-desc" data-i18n="val2D">Tacit know-how from your most experienced engineers is captured and structured,<br/>so it stays with the company.</div>
       </div>
     </div>
@@ -2110,7 +2125,7 @@
       function pick() {
         const w = window.innerWidth;
         if (reduce.matches || w < 768) return null;   // phones: still image (see .hero-bg)
-        return w >= 1024 ? 'video/hero-loop-1080.mp4' : 'video/hero-loop-720.mp4';
+        return w >= 1024 ? 'video/hero-loop-v6-1080.mp4' : 'video/hero-loop-v6-720.mp4';
       }
       function apply() {
         const src = pick();
@@ -2122,6 +2137,9 @@
         if (onScreen) v.play().catch(() => {}); else v.pause();
       }
       const start = () => { apply(); new IntersectionObserver(es => { onScreen = es[0].isIntersecting; apply(); }).observe(v.parentElement); };
+      // drawings scene: lighten the overlay while it plays (see .is-drawings)
+      const bg = v.parentElement, DRAW_FROM = 3.9, DRAW_TO = 11.0;
+      v.addEventListener('timeupdate', () => { const t = v.currentTime; bg.classList.toggle('is-drawings', t >= DRAW_FROM && t < DRAW_TO); });
       if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
       let t = null;
       window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(apply, 250); });
