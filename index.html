@@ -2229,21 +2229,27 @@
       }
 
       const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xreyjnar';
+      const btn = document.querySelector('#demoForm .form-submit');
 
-      if (FORMSPREE_ENDPOINT !== 'https://formspree.io/f/xreyjnar') {
-        fetch(FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ firstName, lastName, email, company, role, message })
-        }).then(r => { if (r.ok) showSuccess(); });
-      } else {
+      // Fallback: open the visitor's email app if Formspree can't take the request.
+      const sendByEmail = () => {
         const subject = encodeURIComponent('Metis Demo Request');
         const body    = encodeURIComponent(
           `Name: ${firstName} ${lastName}\nEmail: ${email}\nCompany: ${company}\nRole: ${role}\n\n${message}`
         );
         window.location.href = `mailto:hiro@metistec.ai?subject=${subject}&body=${body}`;
         showSuccess();
-      }
+      };
+
+      if (btn) btn.disabled = true;
+      fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ firstName, lastName, email, company, role, message, _subject: 'Metis Demo Request' })
+      })
+        .then(r => { if (r.ok) showSuccess(); else sendByEmail(); })
+        .catch(sendByEmail)
+        .finally(() => { if (btn) btn.disabled = false; });
     }
 
     function showSuccess() {
