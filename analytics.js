@@ -11,7 +11,7 @@
  *   scroll_depth     – 25 / 50 / 75 / 100 % of the page
  */
 (function () {
-  var GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+  var GA_MEASUREMENT_ID = 'G-P5LKK36Q2Y';
   if (!/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) || GA_MEASUREMENT_ID === 'G-XXXXXXXXXX') return;
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
 
