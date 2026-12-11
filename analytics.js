@@ -13,7 +13,8 @@
 (function () {
   var GA_MEASUREMENT_ID = 'G-P5LKK36Q2Y';
   if (!/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) || GA_MEASUREMENT_ID === 'G-XXXXXXXXXX') return;
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  // Only the live site reports; Netlify previews and localhost stay out of the data.
+  if (!/(^|\.)metistec\.ai$/.test(location.hostname)) return;
 
   var s = document.createElement('script');
   s.async = true;
