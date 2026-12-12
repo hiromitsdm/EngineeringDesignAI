@@ -1490,6 +1490,32 @@
     .hero-logo { display: inline-flex; align-items: center; height: 58px; padding: 6px 12px; background: #fff; border-radius: 8px; }
     @media (max-width: 600px) { .hero-logo { height: 48px; padding: 5px 10px; } .hero-backed { gap: 10px 12px; } }
     .hero-logo img { height: 100%; width: auto; display: block; }
+
+    /* 12/12: traction tiles sit inside the hero, over the video */
+    .hero-tiles { position: relative; width: 100%; max-width: 1400px; margin-top: 48px; text-align: left; }
+    .hero-tiles .proof-tile { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 22px 26px; }
+    .hero-tiles .proof-tile .n { color: #fff; font-size: 40px; }
+    .hero-tiles .proof-tile .l { color: rgba(255,255,255,0.78); }
+    @media (min-width: 1024px) {
+      #hero { padding-top: 40px; padding-bottom: 40px; }
+      .hero-backed { margin-top: 22px; padding-top: 16px; }
+    }
+    .hero-tiles { margin-top: 32px; }
+    .hero-tiles .proof-tile { padding: 18px 22px; }
+    .hero-tiles .proof-tile .n { font-size: 34px; }
+    .hero-tiles .proof-tile .l { margin-top: 6px; font-size: 14px; }
+    @media (max-width: 1023px) {
+      #hero .hero-grid { display: contents; }
+      #hero .hero-copy { order: 1; width: 100%; max-width: 760px; }
+      #hero .hero-tiles { order: 2; max-width: 760px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+      #hero .hero-visual { order: 3; width: 100%; max-width: 760px; margin-top: 32px; }
+      .hero-tiles .proof-tile { padding: 12px; border-radius: 12px; }
+      .hero-tiles .proof-tile .n { font-size: 26px; }
+      .hero-tiles .proof-tile .l { font-size: 12px; line-height: 1.35; }
+    }
+    #hero #traction.hero-tiles { background: transparent; border-top: 0; }
+    .hero-logo { height: 76px; padding: 8px 14px; }
+    @media (max-width: 600px) { .hero-logo { height: 56px; padding: 6px 10px; } }
   </style>
   <script src="/analytics.js" defer></script>
 </head>
@@ -1529,9 +1555,6 @@
     <div class="hero-actions">
       <a href="#contact" class="btn-primary" data-i18n="ctaDemo">Request a Demo</a>
     </div>
-    <p class="proof-strip" aria-label="Proof point">
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof1">Paid pilot with a global Tier 1 supplier · LOIs from 2 automotive OEMs and 1 Tier 1 supplier</span></span>
-    </p>
     <div class="hero-backed" aria-label="Backed by">
       <span class="hero-backed-label" data-i18n="backed">Backed by</span>
       <span class="hero-logo"><img src="images/logos/mit-100k.png" alt="MIT $100K Entrepreneurship Competition" width="134" height="96"/></span>
@@ -1554,17 +1577,11 @@
     </div>
     </div>
     </div>
-  </section>
-
-  <!-- PROOF (one traction claim, same facts as the hero line) -->
-  <section id="traction" class="v2-proof">
-    <div class="section section-compact reveal">
-      <div class="proof-tiles">
+    <div class="proof-tiles hero-tiles" id="traction">
         <div class="proof-tile"><div class="n">1</div><div class="l" data-i18n="st1">Paid pilot with a global Tier 1 supplier</div></div>
         <div class="proof-tile"><div class="n">3</div><div class="l" data-i18n="st2">LOIs from 2 automotive OEMs and 1 Tier 1 supplier</div></div>
         <div class="proof-tile"><div class="n" data-i18n="st3n">~20</div><div class="l" data-i18n="st3">OEMs and suppliers in active talks</div></div>
       </div>
-    </div>
   </section>
 
   <!-- PROBLEM (automotive only, one number) -->
