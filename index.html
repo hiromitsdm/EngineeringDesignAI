@@ -1566,6 +1566,29 @@
       html[lang="ja"] #value h2 { font-size: 26px; }
     }
     @media (max-width: 600px) { html[lang="ja"] h2 { font-size: clamp(24px, 6.8vw, 28px); } }
+    /* 12/12: traction tiles sit in the left column, above the CTA */
+    .hero-copy .hero-tiles { margin-top: 24px; max-width: 620px; gap: 10px; }
+    .hero-copy .hero-tiles .proof-tile { padding: 12px 16px; border-radius: 14px; }
+    .hero-copy .hero-tiles .proof-tile .n { font-size: 30px; }
+    .hero-copy .hero-tiles .proof-tile .l { margin-top: 4px; font-size: 13px; line-height: 1.4; }
+    .hero-copy .hero-actions { margin-top: 24px; }
+    .hero-copy .hero-backed { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.18); }
+    @media (min-width: 1024px) { #hero { padding-top: 48px; padding-bottom: 48px; } .hero-logo { height: 64px; } }
+    @media (max-width: 1023px) {
+      #hero .hero-copy .hero-tiles { margin-top: 20px; max-width: none; }
+      #hero .hero-visual { order: 2; }
+    }
+    @media (min-width: 1024px) { html[lang="ja"] [data-i18n="cP"] { white-space: nowrap; } }
+    @media (max-width: 1023px) { #hero .hero-copy .hero-tiles, #hero .hero-copy .hero-backed { order: 0; } }
+    @media (min-width: 1024px) { html[lang="ja"] [data-i18n="cP"] { max-width: none; } }
+    @media (min-width: 1024px) and (max-width: 1199px) { html[lang="ja"] [data-i18n="cP"] { font-size: 14px; } }
+    /* 12/12: Security band taller; nav "Security" scrolls to it below the sticky header */
+    html { scroll-padding-top: 64px; }
+    .security-band { padding: 72px 24px; gap: 28px; }
+    .security-icon { width: 44px; height: 44px; }
+    .security-text { font-size: 17px; line-height: 1.7; }
+    .security-text strong { display: block; font-family: var(--font-display); font-size: 24px; line-height: 1.35; margin-bottom: 8px; color: var(--ink); }
+    @media (max-width: 900px) { .security-band { padding: 48px 20px; } .security-text strong { font-size: 20px; } }
   </style>
   <script src="/analytics.js" defer></script>
 </head>
@@ -1579,7 +1602,7 @@
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#product" data-i18n="navProduct">Product</a></li>
-        <li><a href="security/" data-i18n="navSecurity">Security</a></li>
+        <li><a href="#security" data-i18n="navSecurity">Security</a></li>
         <li><a href="#cases" data-i18n="navCases">Use cases</a></li>
         <li><a href="#news" data-i18n="navNews">News</a></li>
         <li><a href="team/" data-i18n="navTeam">Team</a></li>
@@ -1602,8 +1625,19 @@
     <div class="hero-copy">
     <h1 data-i18n="heroH1">Every design engineer knows <span class="accent">what your best experts know.</span></h1>
     <p class="hero-sub" data-i18n="heroSub">Metis brings past issues, design rules and the reasoning behind decisions to your engineers while they design in CAD, so problems are caught before they turn into late-stage changes.</p>
+    <div class="proof-tiles hero-tiles" id="traction">
+        <div class="proof-tile"><div class="n">1</div><div class="l" data-i18n="st1">Paid pilot with a global Tier&nbsp;1 supplier</div></div>
+        <div class="proof-tile"><div class="n">3</div><div class="l" data-i18n="st2">LOIs from 2 automotive OEMs and 1 Tier&nbsp;1 supplier</div></div>
+        <div class="proof-tile"><div class="n" data-i18n="st3n">~20</div><div class="l" data-i18n="st3">OEMs and suppliers in active talks</div></div>
+    </div>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary" data-i18n="ctaDemo">Request a Demo</a>
+    </div>
+    <div class="hero-backed" aria-label="Backed by">
+      <span class="hero-backed-label" data-i18n="backed">Backed <br class="m-only"/>by</span>
+      <span class="hero-logo"><img src="images/logos/mit-100k.png" alt="MIT $100K Entrepreneurship Competition" width="134" height="96"/></span>
+      <span class="hero-logo"><img src="images/logos/mit-csail.png" alt="MIT CSAIL" width="321" height="96"/></span>
+      <span class="hero-logo"><img src="images/logos/1stround.png" alt="1stRound (UTokyo IPC)" width="81" height="96"/></span>
     </div>
     </div>
     <div class="hero-visual">
@@ -1620,17 +1654,6 @@
       <div class="mq-nav" id="mq-nav" role="group"></div>
     </div>
     </div>
-    </div>
-    <div class="proof-tiles hero-tiles" id="traction">
-        <div class="proof-tile"><div class="n">1</div><div class="l" data-i18n="st1">Paid pilot with a global Tier&nbsp;1 supplier</div></div>
-        <div class="proof-tile"><div class="n">3</div><div class="l" data-i18n="st2">LOIs from 2 automotive OEMs and 1 Tier&nbsp;1 supplier</div></div>
-        <div class="proof-tile"><div class="n" data-i18n="st3n">~20</div><div class="l" data-i18n="st3">OEMs and suppliers in active talks</div></div>
-      </div>
-    <div class="hero-backed" aria-label="Backed by">
-      <span class="hero-backed-label" data-i18n="backed">Backed <br class="m-only"/>by</span>
-      <span class="hero-logo"><img src="images/logos/mit-100k.png" alt="MIT $100K Entrepreneurship Competition" width="134" height="96"/></span>
-      <span class="hero-logo"><img src="images/logos/mit-csail.png" alt="MIT CSAIL" width="321" height="96"/></span>
-      <span class="hero-logo"><img src="images/logos/1stround.png" alt="1stRound (UTokyo IPC)" width="81" height="96"/></span>
     </div>
   </section>
 
@@ -1864,7 +1887,6 @@
         <ul>
           <li><a href="team/" data-i18n="footTeam">Team and vision</a></li>
           <li><a href="#traction" data-i18n="navTraction">Traction</a></li>
-          <li><a href="mailto:hiro@metistec.ai" title="Email Metis">hiro@metistec.ai</a></li>
           <li><a href="#contact" data-i18n="navCta">Request Demo</a></li>
         </ul>
       </div>
