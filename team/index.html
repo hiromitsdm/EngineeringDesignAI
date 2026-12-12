@@ -1479,6 +1479,16 @@
       .proof-tiles, .card-grid, .agents-grid, .value-grid { grid-template-columns: 1fr; }
       .agents-grid, .value-grid { gap: 40px; }
     }
+
+    /* 12/12: hero sits higher so proof + backed-by are on the first screen */
+    @media (min-width: 1024px) {
+      #hero { min-height: 0; justify-content: flex-start; padding-top: 64px; padding-bottom: 56px; }
+    }
+    .hero-copy .proof-strip { margin-top: 18px; }
+    .hero-backed { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.18); }
+    .hero-backed-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+    .hero-logo { display: inline-flex; align-items: center; height: 32px; font-family: var(--font-display, inherit); font-weight: 600; font-size: 15px; color: rgba(255,255,255,0.9); }
+    .hero-logo img { height: 100%; width: auto; display: block; }
   </style>
   <script src="/analytics.js" defer></script>
 </head>

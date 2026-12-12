@@ -1479,6 +1479,16 @@
       .proof-tiles, .card-grid, .agents-grid, .value-grid { grid-template-columns: 1fr; }
       .agents-grid, .value-grid { gap: 40px; }
     }
+
+    /* 12/12: hero sits higher so proof + backed-by are on the first screen */
+    @media (min-width: 1024px) {
+      #hero { min-height: 0; justify-content: flex-start; padding-top: 64px; padding-bottom: 56px; }
+    }
+    .hero-copy .proof-strip { margin-top: 18px; }
+    .hero-backed { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.18); }
+    .hero-backed-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+    .hero-logo { display: inline-flex; align-items: center; height: 32px; font-family: var(--font-display, inherit); font-weight: 600; font-size: 15px; color: rgba(255,255,255,0.9); }
+    .hero-logo img { height: 100%; width: auto; display: block; }
   </style>
   <script src="/analytics.js" defer></script>
 </head>
@@ -1521,6 +1531,12 @@
     <p class="proof-strip" aria-label="Proof point">
       <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof1">Paid pilot with a global Tier 1 supplier · LOIs from 2 automotive OEMs and 1 Tier 1 supplier</span></span>
     </p>
+    <div class="hero-backed" aria-label="Backed by">
+      <span class="hero-backed-label" data-i18n="backed">Backed by</span>
+      <span class="hero-logo" data-logo="mit100k">MIT $100K</span>
+      <span class="hero-logo" data-logo="csail">MIT CSAIL</span>
+      <span class="hero-logo" data-logo="1stround">1stRound</span>
+    </div>
     </div>
     <div class="hero-visual">
     <!-- Animated example question → cited answer. Strings live in MQ_CONTENT (script below). -->
@@ -1546,12 +1562,6 @@
         <div class="proof-tile"><div class="n">1</div><div class="l" data-i18n="st1">Paid pilot with a global Tier 1 supplier</div></div>
         <div class="proof-tile"><div class="n">3</div><div class="l" data-i18n="st2">LOIs from 2 automotive OEMs and 1 Tier 1 supplier</div></div>
         <div class="proof-tile"><div class="n" data-i18n="st3n">~20</div><div class="l" data-i18n="st3">OEMs and suppliers in active talks</div></div>
-      </div>
-      <div class="backed">
-        <span class="backed-label" data-i18n="backed">Backed by</span>
-        <span class="backed-pill">MIT Sandbox Innovation Fund</span>
-        <span class="backed-pill" data-i18n="mark2">MIT $100K finalist</span>
-        <span class="backed-pill">MIT CSAIL Startup Connect</span>
       </div>
     </div>
   </section>
