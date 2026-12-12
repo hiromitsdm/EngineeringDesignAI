@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Metis - Institutional Knowledge Platform for Engineering Design</title>
-  <meta name="description" content="AI-powered knowledge retrieval and intelligent layer for CAD. Connecting DFM guidelines, lessons learned, and design standards directly to your geometry."/>
+  <meta name="description" content="Metis gives automotive design engineers the know-how of your best experts: past issues, design rules and the reasoning behind decisions, while they design in CATIA and NX."/>
   <link rel="canonical" href="https://metistec.ai/"/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Metis - Institutional Knowledge Platform for Engineering Design"/>
-  <meta property="og:description" content="AI-powered knowledge retrieval and intelligent layer for CAD. Connecting DFM guidelines, lessons learned, and design standards directly to your geometry."/>
+  <meta property="og:description" content="Metis gives automotive design engineers the know-how of your best experts: past issues, design rules and the reasoning behind decisions, while they design in CATIA and NX."/>
   <meta property="og:url" content="https://metistec.ai/"/>
   <meta property="og:image" content="https://metistec.ai/og-image.png"/>
   <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="Metis - Institutional Knowledge Platform for Engineering Design">
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Metis - Institutional Knowledge Platform for Engineering Design"/>
-  <meta name="twitter:description" content="AI-powered knowledge retrieval and intelligent layer for CAD. Connecting DFM guidelines, lessons learned, and design standards directly to your geometry."/>
+  <meta name="twitter:description" content="Metis gives automotive design engineers the know-how of your best experts: past issues, design rules and the reasoning behind decisions, while they design in CATIA and NX."/>
   <meta name="twitter:image" content="https://metistec.ai/og-image.png"/>
   <script type="application/ld+json">
   {
@@ -26,7 +26,7 @@
     "legalName": "Metis Technologies, Inc.",
     "url": "https://metistec.ai/",
     "logo": "https://metistec.ai/Metis_logo-04.png",
-    "description": "AI-powered knowledge retrieval and intelligent layer for CAD. Connecting DFM guidelines, lessons learned, and design standards directly to your geometry."
+    "description": "Metis gives automotive design engineers the know-how of your best experts: past issues, design rules and the reasoning behind decisions, while they design in CATIA and NX."
   }
   </script>
   <link rel="icon" type="image/png" href="/Metis_logo-04.png" media="(prefers-color-scheme: light)">
@@ -1409,6 +1409,76 @@
       #hero .hero-actions .btn-primary, #hero .hero-actions .btn-secondary { padding: 10px 12px; font-size: 13.5px; }
       .hero-copy .hero-actions { gap: 8px; }
     }
+
+    /* ── HOMEPAGE V2 (website brief v2, Dec 2026) ── */
+    html:not([lang="ja"]) .hero-copy h1 { white-space: normal; }
+    @media (min-width: 1024px) {
+      .hero-copy h1, html[lang="ja"] #hero .hero-copy h1 { font-size: clamp(32px, 3.3vw, 46px); }
+    }
+    .hero-copy h1 { max-width: 640px; }
+    .hero-copy .hero-sub { max-width: 600px; }
+    .hero-copy .proof-strip { margin-top: 22px; }
+    #hero { min-height: 78vh; }
+
+    .section-compact { padding-top: 64px; padding-bottom: 64px; }
+    .src { font-size: 12px; line-height: 1.5; color: var(--text-2); margin-top: 12px; }
+
+    .v2-proof { background: var(--bg-white); border-bottom: 1px solid var(--border-soft); }
+    .proof-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .proof-tile { background: var(--bg-light); border: 1px solid var(--border-soft); border-radius: var(--r-xl); padding: 28px; }
+    .proof-tile .n { font-family: var(--font-display); font-size: 48px; font-weight: 600; color: var(--navy); letter-spacing: -0.02em; line-height: 1; }
+    .proof-tile .l { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+    .backed { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
+    .backed-label { font-size: 13px; color: var(--text-2); margin-right: 4px; }
+    .backed-pill { border: 1px solid var(--border-soft); border-radius: var(--r-pill); padding: 6px 14px; font-size: 13px; color: var(--ink); background: var(--bg-white); }
+
+    #problem h2 { max-width: 560px; }
+    .problem-card.big { background: var(--navy); border-color: var(--navy); padding: 32px; }
+    .problem-card.big .num { font-size: clamp(64px, 7vw, 88px); color: #fff; }
+    .problem-card.big .desc { font-size: 17px; color: var(--ink-dark); margin-top: 12px; }
+    .problem-card.big .src { color: var(--text-dark-2); }
+
+    .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+    .v2-card { background: var(--bg-white); border: 1px solid var(--border-soft); border-radius: var(--r-xl); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+    #product .v2-card { background: var(--bg-white); }
+    #cases { background: var(--bg-white); border-top: 1px solid var(--border-soft); }
+    #cases .v2-card { background: var(--bg-light); }
+    .card-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; }
+    .card-kicker { font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-2); }
+    .card-title { font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+    .card-desc { font-size: 15px; line-height: 1.55; color: var(--text-2); }
+    .case-who { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--navy); }
+    .case-area { font-size: 14px; color: var(--text-2); margin-top: -6px; margin-bottom: 4px; }
+    .case-label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #8a4b0f; margin-top: 4px; }
+    .case-label.blue { color: var(--blue); }
+
+    #agents { background: var(--bg-light); border-top: 1px solid var(--border-soft); }
+    .agents-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+    .agent-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .agent-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; background: var(--bg-white); border: 1px solid var(--border-soft); border-radius: var(--r-lg); padding: 16px 20px; }
+    .agent-k { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--navy); min-width: 160px; }
+    .agent-d { flex: 1 1 240px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+    .c2c { margin-top: 14px; background: var(--navy); color: var(--ink-dark); border-radius: var(--r-lg); padding: 18px 22px; font-size: 15px; line-height: 1.6; }
+    .now-h { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--navy); line-height: 1.25; }
+    .now-stat { font-family: var(--font-display); font-size: clamp(56px, 6vw, 80px); font-weight: 600; color: var(--navy); line-height: 1; margin-top: 20px; }
+    .now-l { font-size: 17px; color: var(--text-2); margin-top: 8px; }
+
+    #value { background: var(--bg-white); border-top: 1px solid var(--border-soft); }
+    .value-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+    .calc { border: 1px solid var(--border-soft); border-radius: var(--r-xl); padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 8px 24px rgba(0, 35, 63, 0.06); background: var(--bg-white); }
+    .calc-h { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--navy); }
+    .calc-row { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--text-2); }
+    .calc-top { display: flex; justify-content: space-between; gap: 12px; }
+    .calc-top strong { color: var(--navy); }
+    .calc-row input[type=range] { width: 100%; accent-color: var(--blue); min-height: 24px; }
+    .calc-out { background: var(--bg-light); border-radius: var(--r-lg); padding: 18px 20px; }
+    .calc-out-l { font-size: 14px; color: var(--text-2); }
+    .calc-out-v { font-family: var(--font-display); font-size: 44px; font-weight: 600; color: var(--navy); letter-spacing: -0.02em; line-height: 1.1; margin-top: 4px; }
+
+    @media (max-width: 900px) {
+      .proof-tiles, .card-grid, .agents-grid, .value-grid { grid-template-columns: 1fr; }
+      .agents-grid, .value-grid { gap: 40px; }
+    }
   </style>
   <script src="/analytics.js" defer></script>
 </head>
@@ -1421,12 +1491,11 @@
     </a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="#problem" data-i18n="navProblem">Problem</a></li>
         <li><a href="#product" data-i18n="navProduct">Product</a></li>
-        <li><a href="#vision" data-i18n="navVision">Vision</a></li>
-        <li><a href="#team" data-i18n="navTeam">Team</a></li>
-        <li><a href="#traction" data-i18n="navTraction">Traction</a></li>
+        <li><a href="#security" data-i18n="navSecurity">Security</a></li>
+        <li><a href="#cases" data-i18n="navCases">Use cases</a></li>
         <li><a href="#news" data-i18n="navNews">News</a></li>
+        <li><a href="team/" data-i18n="navTeam">Team</a></li>
         <li><a href="#contact" class="nav-cta" data-i18n="navCta">Request Demo</a></li>
       </ul>
       <div class="lang-toggle" role="group" aria-label="Language">
@@ -1436,7 +1505,7 @@
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- HERO (brief v2: headline, subline, one CTA, one proof line; visual = question box) -->
   <section id="hero">
     <div class="hero-bg" aria-hidden="true">
       <!-- src is attached after page load by script (v6: 1080p ≥1024px, 720p 768–1023px; phones and reduced motion show the poster) -->
@@ -1444,20 +1513,13 @@
     </div>
     <div class="hero-grid">
     <div class="hero-copy">
-    <div class="hero-eyebrow" data-i18n="heroEyebrow">Startup from MIT<span class="eb-dot"> · </span><br class="eb-br"/>Institutional Knowledge Platform for Engineering Design</div>
-    <h1 data-i18n="heroH1">
-      Every part you design,<br/>
-      <span class="accent">with your experts&rsquo; know-how.</span>
-    </h1>
+    <h1 data-i18n="heroH1">Your automotive design engineers, <span class="accent">designing with your best experts&rsquo; know-how.</span></h1>
+    <p class="hero-sub" data-i18n="heroSub">Metis brings past issues, design rules and the reasoning behind decisions to your engineers while they design in CATIA and NX, so problems are caught before they turn into late-stage changes.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary" data-i18n="ctaDemo">Request a Demo</a>
-      <a href="#product" class="btn-secondary" data-i18n="ctaHow">See How It Works</a>
     </div>
-    <p class="proof-strip" aria-label="Proof points">
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof1">Built by a former Toyota design release engineer (10+ years, 14 patents)</span></span>
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof2">100+ interviews with hardware design engineers</span></span>
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof3">Working with OEMs and Tier 1 suppliers in the US and Japan</span></span>
-      <a href="#traction" data-i18n="proofMore">See traction →</a>
+    <p class="proof-strip" aria-label="Proof point">
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-i18n="proof1">Paid pilot with a global Tier 1 supplier · LOIs from 2 automotive OEMs and 1 Tier 1 supplier</span></span>
     </p>
     </div>
     <div class="hero-visual">
@@ -1475,113 +1537,42 @@
     </div>
     </div>
     </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="value-title" data-i18n="val1T">Faster design cycle <br/>with fewer errors</div>
-        <div class="value-desc" data-i18n="val1D">The right standards and lessons learned surface while engineers design,<br/>catching issues before costly late-stage changes.</div>
+  </section>
+
+  <!-- PROOF (one traction claim, same facts as the hero line) -->
+  <section id="traction" class="v2-proof">
+    <div class="section section-compact reveal">
+      <div class="proof-tiles">
+        <div class="proof-tile"><div class="n">1</div><div class="l" data-i18n="st1">Paid pilot with a global Tier 1 supplier</div></div>
+        <div class="proof-tile"><div class="n">3</div><div class="l" data-i18n="st2">LOIs from 2 automotive OEMs and 1 Tier 1 supplier</div></div>
+        <div class="proof-tile"><div class="n" data-i18n="st3n">~20</div><div class="l" data-i18n="st3">OEMs and suppliers in active talks</div></div>
       </div>
-      <div class="stat-item">
-        <div class="value-title" data-i18n="val2T">Accumulate knowledge <br/>before experts leave</div>
-        <div class="value-desc" data-i18n="val2D">Tacit know-how from your most experienced engineers is captured and structured,<br/>so it stays with the company.</div>
+      <div class="backed">
+        <span class="backed-label" data-i18n="backed">Backed by</span>
+        <span class="backed-pill">MIT Sandbox Innovation Fund</span>
+        <span class="backed-pill" data-i18n="mark2">MIT $100K finalist</span>
+        <span class="backed-pill">MIT CSAIL Startup Connect</span>
       </div>
     </div>
   </section>
 
-  <!-- PROBLEM -->
+  <!-- PROBLEM (automotive only, one number) -->
   <section id="problem">
     <div class="section reveal">
       <div class="eyebrow" data-i18n="pEyebrow">The Problem</div>
-      <h2 data-i18n="pH2">The knowledge is there.<br/>Finding it is the problem.</h2>
       <div class="problem-grid">
         <div>
-          <p class="problem-lead" data-i18n="pLead1">
-            Design Release Engineers in Automobile, Consumer Electronics, Aerospace, etc. spend a
-            significant part of every day on indirect work — hunting across PLM systems,
-            shared drives, legacy PDFs, and tribal memory for knowledge that already
-            exists somewhere in the organization, while spinning their CAD to understand
-            which information is relevant to their parts.
-          </p>
-          <p class="problem-lead" data-i18n="pLead2">
-            The cost is not just time. For example, a single late-stage design change in automotive can
-            cost millions in tooling and program delay. When institutional knowledge walks
-            out the door, those costs multiply across every future program.
-          </p>
+          <h2 data-i18n="pH2">Every part has a story. It is scattered across email, drives, wikis and meetings.</h2>
+          <p class="problem-lead" data-i18n="pLead1">Why that material, that thickness, that radius? The answer lives in a review nobody recorded or in an engineer who moved on. So the same issues come back late, when they are most expensive to fix.</p>
         </div>
         <div class="problem-cards">
-          <div class="problem-card">
+          <div class="problem-card big">
             <div class="num">50%</div>
-            <div class="desc" data-i18n="pc1Desc">of engineering time is spent on non-value-added work — with half of engineering leaders estimating the true figure is 20–39% of the workday. <em>(CoLab, 2024)</em> This increases to 50% when we include meetings.</div>
-          </div>
-          <div class="problem-card">
-            <div class="num" data-i18n="pc2Num">$M per change</div>
-            <div class="desc" data-i18n="pc2Desc">A single late-stage design change in automotive can cost millions in tooling rework and program delay. The knowledge gap is structural — and worsens as workforces turn over.</div>
+            <div class="desc" data-i18n="pc1Desc">of engineering time is lost searching for information.</div>
+            <div class="src" data-i18n="pc1Src">Source: CoLab Software, 2024 + customer interviews</div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- PRODUCT -->
-  <section id="product">
-    <div class="section reveal">
-      <div class="eyebrow" data-i18n="prodEyebrow">The Product</div>
-      <h2 data-i18n="prodH2">The institutional knowledge platform that turns<br/>company knowledge, tacit and explicit,<br/>into structured knowledge.</h2>
-
-      <div class="product-intro">
-        <p class="product-desc" data-i18n="prodDesc">
-          Metis connects general knowledge, such as industry standards, DFM (design for manufacturing) rules
-          and material properties, with company-specific knowledge, such as past issues, the history behind
-          design changes and internal standards, across text, drawings and 3D geometry. It then surfaces the
-          knowledge that fits the geometry and context you are designing, with the sources behind it.
-        </p>
-        <p class="product-desc" data-i18n="prodDesc2">
-          Metis also captures design metadata that never makes it into documents, such as the reasoning
-          behind your most experienced engineers' decisions, through everyday design work. The more it is
-          used, the more knowledge builds up. It stays with the organization when people move or leave,
-          accumulating as tacit, experiential knowledge.
-        </p>
-      </div>
-
-      <!-- SYSTEM DIAGRAM: deliberately high level (public page, visible to competitors). -->
-      <div class="sd" id="sysDiagram" role="img" aria-labelledby="sdSummary">
-        <p id="sdSummary" class="mq-sr" data-i18n="sdSummary">Metis connects to your existing CAD, PLM, shared drives and internal wikis. Engineers ask while designing and get answers with sources; as they design as usual, engineering know-how is captured. Both build an institutional knowledge platform for engineering design that makes every answer richer.</p>
-        <div class="sd-tools" aria-hidden="true">
-          <div class="sd-label" data-i18n="sdTools">Your existing tools</div>
-          <div class="sd-chips"><span class="sd-chip"><span>CAD</span><i></i></span><span class="sd-chip"><span>PLM</span><i></i></span><span class="sd-chip"><span data-i18n="sdDrives">Shared drives</span><i></i></span><span class="sd-chip"><span data-i18n="sdWikis">Internal wikis</span><i></i></span></div>
-        </div>
-        <div class="sd-conn sd-ca1" aria-hidden="true"><i></i><i></i></div>
-        <div class="sd-act sd-p1" aria-hidden="true"><div class="sd-act-box" data-i18n="sd1Tag"><b>Ask</b> while designing</div></div>
-        <div class="sd-act sd-p2" aria-hidden="true"><div class="sd-act-box" data-i18n="sd2Tag"><b>Design</b> as usual</div></div>
-        <div class="sd-card sd-c1" aria-hidden="true">
-          <div class="sd-mtag" data-i18n="sd1Tag"><b>Ask</b> while designing</div>
-          <div class="sd-title"><span class="sd-num">1</span><span data-i18n="sd1T">Just-in-time retrieval &amp; generation</span></div>
-          <div class="sd-desc" data-i18n="sd1D">The right knowledge, with sources, for the part you are designing.</div>
-        </div>
-        <div class="sd-card sd-c2" aria-hidden="true">
-          <div class="sd-mtag" data-i18n="sd2Tag"><b>Design</b> as usual</div>
-          <div class="sd-title"><span class="sd-num">2</span><span data-i18n="sd2T">Engineering know-how, captured</span></div>
-          <div class="sd-desc" data-i18n="sd2D">The reasoning behind design decisions is kept, without extra work.</div>
-        </div>
-        <div class="sd-conn up sd-cb1" aria-hidden="true"><i></i><i></i><span data-i18n="sdFeeds">Feeds every answer</span></div>
-        <div class="sd-conn sd-cb2" aria-hidden="true"><i></i><i></i><span data-i18n="sdSaved">Captured automatically</span></div>
-        <div class="sd-plat" aria-hidden="true">
-          <div>
-            <div class="sd-title"><span class="sd-num">3</span><span data-i18n="sd3T">Institutional Knowledge Platform for Engineering Design</span></div>
-            <div class="sd-desc" data-i18n="sd3D">Knowledge stays with the company when people or suppliers change.</div>
-            <div class="sd-loop"><b>↻</b><span data-i18n="sdLoop">Every design makes the next answer richer</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PRODUCT VIDEO (parked while the diagram fills this slot). To use: restore this block; the loader script is already in place.
-      <div class="product-video">
-        <video id="productVideo" muted loop playsinline preload="none"
-               poster="assets/product-demo-poster.jpg"
-               data-src="assets/product-demo.mp4"
-               aria-labelledby="productVideoLabel"></video>
-        <span id="productVideoLabel" class="mq-sr">Metis product demo: retrieving design knowledge inside CAD</span>
-      </div>
-      -->
     </div>
   </section>
 
@@ -1589,135 +1580,120 @@
   <section id="security">
     <div class="security-band reveal">
       <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>
-      <p class="security-text"><strong data-i18n="secT">Your engineering data stays in your environment.</strong> <span data-i18n="secD">Metis runs on your servers or in your own cloud account, and your data is never used to train shared models.</span></p>
+      <p class="security-text"><strong data-i18n="secT">Your engineering data stays in your environment.</strong> <span data-i18n="secD">Metis runs on your servers or in your own cloud account, and your data is never used to train shared models. Every answer shows its source, and an engineer approves every change.</span></p>
       <a href="security/" class="security-link" data-i18n="secLink">Security &amp; deployment →</a>
     </div>
   </section>
 
-  <!-- VISION -->
-  <section id="vision">
+  <!-- HOW IT WORKS (two capabilities from the decks) -->
+  <section id="product">
     <div class="section reveal">
-      <div class="eyebrow" data-i18n="vEyebrow">The Vision</div>
-      <h2 data-i18n="vH2">Every engineering decision<br/>is informed by everything<br/>your organization knows.</h2>
-      <div class="vision-cols">
-        <p class="vision-lead" data-i18n="vLead1">
-          Every engineer accumulates judgment that never makes it into a document —
-          the reason a fillet radius got bumped up after a field failure, the supplier
-          quirk that changes a tolerance, the fix that only lives in one person's head.
-          Metis captures that tacit knowledge directly from engineers, including
-          your most experienced ones, as they work, and turns it into structured,
-          retrievable knowledge the moment it's created.
-        </p>
-        <p class="vision-lead" data-i18n="vLead2">
-          Over time, this becomes an institutional memory that compounds — accumulating
-          with every design decision and passing that expertise on to the next generation
-          of engineers, so it stays with the company even as people move on.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- TEAM -->
-  <section id="team">
-    <div class="section reveal">
-      <div class="eyebrow" data-i18n="tEyebrow">The Team</div>
-      <h2 data-i18n="tH2">Built by engineers who lived the problem,<br/>with MIT research.</h2>
-
-      <div class="team-grid">
-        <div class="team-card">
-          <div class="team-head">
-            <img class="team-photo" src="Hiro.jpeg" alt="Headshot of Hiroki Ogasawara"/>
-            <div>
-              <div class="team-name" data-i18n="nameHiro">Hiroki (Hiro) Ogasawara</div>
-              <div class="team-role" data-i18n="roleCeo">Co-Founder &amp; CEO</div>
-            </div>
-          </div>
-          <p class="team-bio" data-i18n="bioHiro">
-            10+ years as a Design Release Engineer at Toyota Motor Corporation — Assistant Manager, 
-            Body Design Engineering, designing vehicles such as the RAV4, Highlander, and Sienna in 
-            both Japan and the United States. 14 patents and equivalent rights in automobile design. 
-            He earned a dual master’s degree in Systems Design and Management (SDM) and Electrical Engineering and Computer Science (EECS) from MIT. 
-            While at MIT, he participated in Ford’s Strategy Leadership Program, where he helped formulate strategies for next-generation electric vehicles, 
-            and in Apple’s Engineering Leadership Program, where he worked as a product designer on the planning and design of next-generation products. 
-            He received the 2024 MIT SDM Award for Leadership, Innovation, and Systems Thinking.
-          </p>
-          <div class="team-tags">
-            <span class="team-tag" data-i18n="tagH1">Toyota, Ford &amp; Apple · 10 yrs</span>
-            <span class="team-tag" data-i18n="tagH2">Design Engineer</span>
-            <span class="team-tag" data-i18n="tagH3">CAD Expert</span>
-            <span class="team-tag">MIT SDM + EECS</span>
-          </div>
-          <a href="https://www.linkedin.com/in/hiroki-ogasawara/" target="_blank" rel="noopener" style="display:inline-block;margin-top:20px;font-size:14px;font-weight:600;color:var(--navy-link);text-decoration:none;">LinkedIn →</a>
+      <div class="eyebrow" data-i18n="howEyebrow">How it works</div>
+      <h2 data-i18n="howH2">Review as usual. Ask while you design.</h2>
+      <div class="card-grid">
+        <div class="v2-card">
+          <span class="card-num">1</span>
+          <div class="card-kicker" data-i18n="s1k">Review as usual</div>
+          <div class="card-title" data-i18n="s1t">Capture the why</div>
+          <div class="card-desc" data-i18n="s1d">Screen-share design reviews as you do today. Metis records the part, the dimension, the change and the reason.</div>
         </div>
-        <div class="team-card">
-          <div class="team-head">
-            <img class="team-photo" src="Rowell.jpeg" alt="Headshot of Rowell Castro"/>
-            <div>
-              <div class="team-name" data-i18n="nameRowell">Rowell Castro</div>
-              <div class="team-role" data-i18n="roleCto">Co-Founder &amp; CTO</div>
-            </div>
-          </div>
-          <p class="team-bio" data-i18n="bioRowell">
-            9+ years at Shell, driving internal digital transformation as the Digital Innovations Manager 
-            for the Philippines, Singapore, Malaysia, Thailand, and the UAE. 
-            He has twice received the Shell VP Award. 
-            He earned a dual master’s degree in Systems Design and Management (SDM) and Electrical Engineering and Computer Science (EECS) from MIT. 
-            He is affiliated with the MIT Computer Science and Artificial Intelligence Laboratory. 
-            His MIT thesis, “Semantic Learning in Engineering Design,” forms the core technology of the solution. 
-            He has experience founding a startup in the Philippines.
-          </p>
-          <div class="team-tags">
-            <span class="team-tag" data-i18n="tagR1">Shell · 9 yrs</span>
-            <span class="team-tag" data-i18n="tagR2">Digital Innovations Manager</span>
-            <span class="team-tag">AI / ML</span>
-            <span class="team-tag" data-i18n="tagR4">2× Shell VP Award</span>
-            <span class="team-tag">MIT SDM + EECS</span>
-          </div>
-          <a href="https://www.linkedin.com/in/rowelldgcastro/" target="_blank" rel="noopener" style="display:inline-block;margin-top:20px;font-size:14px;font-weight:600;color:var(--navy-link);text-decoration:none;">LinkedIn →</a>
+        <div class="v2-card">
+          <span class="card-num">2</span>
+          <div class="card-kicker" data-i18n="s2k">Ask while designing</div>
+          <div class="card-title" data-i18n="s2t">Get the right knowledge</div>
+          <div class="card-desc" data-i18n="s2d">Ask a question and get relevant knowledge from documents, 2D drawings and 3D models, with sources.</div>
+        </div>
+        <div class="v2-card">
+          <span class="card-num">3</span>
+          <div class="card-kicker" data-i18n="s3k">Gets richer</div>
+          <div class="card-title" data-i18n="s3t">Knowledge that stays</div>
+          <div class="card-desc" data-i18n="s3d">Every review adds to what Metis knows, so know-how stays when people or suppliers change.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TRACTION -->
-  <section id="traction">
+  <!-- USE CASES (anonymized, from the sales deck) -->
+  <section id="cases">
     <div class="section reveal">
-      <div class="eyebrow" data-i18n="trEyebrow">Traction</div>
-      <h2 data-i18n="trH2">From discovery to demonstration<br/>— the feedback is consistent.</h2>
-      <div class="traction-list">
-        <div class="traction-item">
-          <div class="traction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v7a2.5 2.5 0 01-2.5 2.5H10l-4 3.5V16h0.5A2.5 2.5 0 014 13.5z"/><path d="M8 8.5h8M8 11.5h5"/></svg></div>
-          <div class="traction-text">
-            <div class="traction-title" data-i18n="tr1T">100+ customer discovery interviews</div>
-            <div class="traction-desc" data-i18n="tr1D">Completed across automobile companies and suppliers, validating the core problem and shaping product decisions.</div>
-          </div>
+      <div class="eyebrow" data-i18n="caseEyebrow">Use cases</div>
+      <h2 data-i18n="caseH2">Design teams like yours already work with Metis.</h2>
+      <div class="card-grid">
+        <div class="v2-card">
+          <div class="case-who" data-i18n="c1w">Major auto OEM</div>
+          <div class="case-area" data-i18n="c1a">Vehicle design</div>
+          <div class="case-label" data-i18n="lblChallenge">Challenge</div>
+          <div class="card-desc" data-i18n="c1c">The why behind review decisions never reaches minutes or drawings.</div>
+          <div class="case-label blue" data-i18n="lblMetis">What Metis does</div>
+          <div class="card-desc" data-i18n="c1m">Geometry-linked decision capture: review minutes with 2D and 3D context.</div>
         </div>
-        <div class="traction-item">
-          <div class="traction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></div>
-          <div class="traction-text">
-            <div class="traction-title" data-i18n="tr2T">Working prototypes</div>
-            <div class="traction-desc" data-i18n="tr2D">Streamlining engineering workflows to address pain points current engineers have.</div>
-          </div>
+        <div class="v2-card">
+          <div class="case-who" data-i18n="c2w">Major auto OEM</div>
+          <div class="case-area" data-i18n="c2a">Vehicle development</div>
+          <div class="case-label" data-i18n="lblChallenge">Challenge</div>
+          <div class="card-desc" data-i18n="c2c">The reasoning behind day-to-day design studies is gone by the final design review.</div>
+          <div class="case-label blue" data-i18n="lblMetis">What Metis does</div>
+          <div class="card-desc" data-i18n="c2m">Captures the rationale from each design study with 2D and 3D context, and asks for what is missing.</div>
         </div>
-        <div class="traction-item">
-          <div class="traction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><path d="M4 20.5V11l5 3.2V11l5 3.2V11l5 3.2V4.5h2v16"/></svg></div>
-          <div class="traction-text">
-            <div class="traction-title" data-i18n="tr3T">OEMs and suppliers engagement (Paid POC)</div>
-            <div class="traction-desc" data-i18n="tr3D">Active interest from engineers and a director at automobile companies and suppliers, following prototype demonstrations. Engineering and leadership stakeholders confirmed the problem and we landed the first paid POC.</div>
-          </div>
+        <div class="v2-card">
+          <div class="case-who" data-i18n="c3w">Global Tier 1 supplier</div>
+          <div class="case-area" data-i18n="c3a">Automotive product development</div>
+          <div class="case-label" data-i18n="lblChallenge">Challenge</div>
+          <div class="card-desc" data-i18n="c3c">Every RFQ means searching old jobs. Feasibility studies take too long.</div>
+          <div class="case-label blue" data-i18n="lblMetis">What Metis does</div>
+          <div class="card-desc" data-i18n="c3m">Feasibility studies drafted from past RFQs.</div>
         </div>
-        <div class="traction-item">
-          <div class="traction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11.2v4.3c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.3"/><path d="M21.5 9v5"/></svg></div>
-          <div class="traction-text">
-            <div class="traction-title" data-i18n="tr4T">Startup from MIT</div>
-            <div class="traction-desc" data-i18n="tr4D">Institutional backing from MIT Sandbox Innovation Fund Program. Originated in Professor Bill Aulet's Entrepreneurship 101. One of the top 7 out of 80 MIT startups in MIT $100K Entrepreneurship Competition (<a href="https://www.youtube.com/live/wkhGFYeK5D4?si=vFq5sny27AhLlAWw&t=3605">Link to the pitch</a>).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILT FOR AGENTS + WHY NOW -->
+  <section id="agents">
+    <div class="section reveal">
+      <div class="agents-grid">
+        <div>
+          <div class="eyebrow" data-i18n="agEyebrow">Built for agents</div>
+          <h2 data-i18n="agH2">Your agents work on Metis.</h2>
+          <div class="agent-list">
+            <div class="agent-row"><div class="agent-k" data-i18n="a1k">RFQ feasibility</div><div class="agent-d" data-i18n="a1d">Checks a new RFQ against past parts, lessons learned and supplier limits.</div></div>
+            <div class="agent-row"><div class="agent-k" data-i18n="a2k">Design check</div><div class="agent-d" data-i18n="a2d">Flags a feature that broke a rule or failed before, with the source.</div></div>
+            <div class="agent-row"><div class="agent-k" data-i18n="a3k">Change impact</div><div class="agent-d" data-i18n="a3d">Finds every part and past decision an engineering change touches.</div></div>
           </div>
+          <div class="c2c"><strong data-i18n="c2cH">Context-to-CAD.</strong> <span data-i18n="c2cB">Metis gives CAD agents the engineering context. CATIA agents and text-to-CAD tools build the geometry.</span></div>
         </div>
-        <div class="traction-item">
-          <div class="traction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><circle cx="12" cy="9" r="2"/><path d="M9 13.8L7.5 21l4.5-2.5 4.5 2.5-1.5-7.2"/></svg></div>
-          <div class="traction-text">
-            <div class="traction-title" data-i18n="tr5T">Top 10% of Y Combinator applicants</div>
-            <div class="traction-desc" data-i18n="tr5D">Ranked in the top 10% of Y Combinator applicants on our first attempt.</div>
+        <div class="now">
+          <div class="eyebrow" data-i18n="nowEyebrow">Why now</div>
+          <div class="now-h" data-i18n="nowH">Agents arrive just as experts retire.</div>
+          <div class="now-stat" data-i18n="nowStat">23%</div>
+          <div class="now-l" data-i18n="nowL">of US engineers are 55 or older.</div>
+          <div class="src" data-i18n="nowSrc">Source: BLS Current Population Survey 2023, Table 11b (engineer occupations, 23% aged 55+)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE: one money claim + calculator (visitor's own inputs) -->
+  <section id="value">
+    <div class="section reveal">
+      <div class="value-grid">
+        <div>
+          <div class="eyebrow" data-i18n="valEyebrow">The cost of late changes</div>
+          <h2 data-i18n="valH2">Engineering changes take one-third to one-half of automotive engineering capacity.</h2>
+          <p class="problem-lead" data-i18n="valBody">Most of that work traces back to a decision made without the right knowledge. Catch more of those issues while designing, and the capacity comes back to new programs.</p>
+          <div class="src" data-i18n="valSrc">Source: Terwiesch and Loch, study of engineering change orders in automobile development, Journal of Product Innovation Management, 1999.</div>
+        </div>
+        <div class="calc" id="calc">
+          <div class="calc-h" data-i18n="calcH">Estimate it for your team</div>
+          <label class="calc-row"><span class="calc-top"><span data-i18n="calcEng">Design engineers</span><strong id="calcEngV">100</strong></span>
+            <input type="range" id="calcEng" min="10" max="1000" step="10" value="100"/></label>
+          <label class="calc-row"><span class="calc-top"><span data-i18n="calcCost">Loaded cost per engineer per year</span><strong id="calcCostV">$120K</strong></span>
+            <input type="range" id="calcCost" min="60" max="250" step="10" value="120"/></label>
+          <label class="calc-row"><span class="calc-top"><span data-i18n="calcAvoid">Share of change work avoided</span><strong id="calcAvoidV">10%</strong></span>
+            <input type="range" id="calcAvoid" min="1" max="30" step="1" value="10"/></label>
+          <div class="calc-out">
+            <div class="calc-out-l" data-i18n="calcOut">Engineering capacity returned per year</div>
+            <div class="calc-out-v" id="calcResult" aria-live="polite">$400K</div>
+            <div class="src" data-i18n="calcNote">Your inputs × one-third of capacity spent on engineering changes (low end of the study). An estimate, not a guarantee.</div>
           </div>
         </div>
       </div>
@@ -1758,64 +1734,26 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT (work email only) -->
   <section id="contact">
     <div class="contact-wrap reveal">
       <div class="contact-copy">
         <div class="eyebrow" data-i18n="cEyebrow">Get In Touch</div>
-        <h2 data-i18n="cH2">Request a demo<br/>or discuss a pilot.</h2>
-        <p data-i18n="cP">
-          We are actively running pilots with design engineering teams in industries. If you are a design engineer, engineering director, or investor — we want
-          to hear from you.
-        </p>
-        <div class="contact-badges">
-          <span class="badge" data-i18n="badge1">Pilot Inquiries</span>
-          <span class="badge" data-i18n="badge2">Investor Relations</span>
-          <span class="badge" data-i18n="badge3">Engineering Roles</span>
-        </div>
+        <h2 data-i18n="cH2">See Metis on your own design reviews.</h2>
+        <p data-i18n="cP">Leave your work email. We will set up a 30-minute demo with your team.</p>
       </div>
-
       <div>
         <div class="demo-form" id="demoForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label data-i18n="fFirst">First Name</label>
-              <input type="text" id="firstName" placeholder="Jane" data-i18n-ph="phFirst" required/>
-            </div>
-            <div class="form-group">
-              <label data-i18n="fLast">Last Name</label>
-              <input type="text" id="lastName" placeholder="Smith" data-i18n-ph="phLast" required/>
-            </div>
-          </div>
           <div class="form-group">
-            <label data-i18n="fEmail">Work Email</label>
+            <label for="email" data-i18n="fEmail">Work Email</label>
             <input type="email" id="email" placeholder="jane@company.com" data-i18n-ph="phEmail" required/>
-          </div>
-          <div class="form-group">
-            <label data-i18n="fCompany">Company</label>
-            <input type="text" id="company" placeholder="Toyota, Apple, Boeing…" data-i18n-ph="phCompany"/>
-          </div>
-          <div class="form-group">
-            <label data-i18n="fRole">I am a…</label>
-            <select id="role">
-              <option value="" data-i18n="opt0">Select your role</option>
-              <option data-i18n="opt1">Design Release Engineer (DRE)</option>
-              <option data-i18n="opt2">Engineering Manager / Director</option>
-              <option data-i18n="opt3">Investor / VC</option>
-              <option data-i18n="opt4">CAD / PLM Administrator</option>
-              <option data-i18n="opt5">Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label data-i18n="fMsg">Message (optional)</label>
-            <textarea id="message" placeholder="Tell us about your team, CAD environment, or what brought you here…" data-i18n-ph="phMsg"></textarea>
           </div>
           <button class="form-submit" onclick="handleSubmit()" data-i18n="fSubmit">Request a Demo →</button>
           <div class="form-note" data-i18n="fNote">We respond within one business day.</div>
         </div>
         <div class="form-success" id="formSuccess">
           <h3 data-i18n="successH">Request received.</h3>
-          <p data-i18n="successP">Thanks for reaching out — we will be in touch within one business day.</p>
+          <p data-i18n="successP">Thanks for reaching out. We will be in touch within one business day.</p>
         </div>
       </div>
     </div>
@@ -1826,7 +1764,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <img src="Metis_logo-02.png" alt="Metis" width="104" height="36"/>
-        <p class="footer-tagline" data-i18n="footTagline">Institutional Knowledge Platform for Engineering Design</p>
+        <p class="footer-tagline" data-i18n="footTagline">Unlock engineering potential with institutional knowledge</p>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footColProduct">Product</h4>
@@ -1846,7 +1784,7 @@
       <div class="footer-col">
         <h4 data-i18n="footColCompany">Company</h4>
         <ul>
-          <li><a href="#team" data-i18n="navTeam">Team</a></li>
+          <li><a href="team/" data-i18n="footTeam">Team and vision</a></li>
           <li><a href="#traction" data-i18n="navTraction">Traction</a></li>
           <li><a href="mailto:hiro@metistec.ai" data-i18n="footContact">Contact</a></li>
           <li><a href="#contact" data-i18n="navCta">Request Demo</a></li>
@@ -1864,51 +1802,48 @@
   <script>
     /* ── I18N ── */
     const JA = {
-      navProblem: '課題', navProduct: 'プロダクト', navVision: 'ビジョン', navTeam: 'チーム',
-      navTraction: 'トラクション', navCta: 'デモを申し込む',
-      heroEyebrow: 'MIT発 · エンジニアリングデザインのための組織知プラットフォーム',
-      heroH1: '設計するすべての部品に、<br/><span class="accent">熟練設計者の知見を。</span>',
-      ctaDemo: 'デモを申し込む', ctaHow: 'プロダクトを見る',
-      val1T: 'ミスの少ない<br/>速い設計サイクル',
-      val1D: '設計中に必要な基準や過去知見が提示され、<br/>後工程での高コストな設計変更を未然に防ぎます。',
-      val2T: '熟練者が去る前に<br/>知見を蓄積',
-      val2D: '経験豊富なエンジニアの暗黙知を捉えて構造知に変え、<br/>企業の資産として残します。',
+      navProduct: 'プロダクト', navSecurity: 'セキュリティ', navCases: '導入事例', navTeam: 'チーム',
+      navTraction: 'トラクション', navCta: 'デモを申し込む', navNews: 'ニュース',
+      heroH1: '自動車の設計者全員が、<br/><span class="accent">ベテランの知見で設計する。</span>',
+      heroSub: 'Metisは、過去の不具合、設計基準、設計判断の理由を、CATIA・NXで設計しているその時に届けます。問題は、手戻りになる前に見つかります。',
+      ctaDemo: 'デモを申し込む',
+      proof1: 'グローバルTier 1サプライヤーとの有償パイロット ・ 自動車OEM 2社とTier 1サプライヤー1社からLOI取得',
+      st1: 'グローバルTier 1サプライヤーとの有償パイロット',
+      st2: '自動車OEM 2社とTier 1サプライヤー1社からのLOI',
+      st3n: '約20', st3: '商談中のOEM・サプライヤー',
+      backed: '採択・支援', mark2: 'MIT $100K起業コンペ ファイナリスト',
       pEyebrow: '課題',
-      pH2: '企業内の設計情報が<br/>至る所に点在。',
-      pLead1: '自動車、コンシューマーエレクトロニクス、航空宇宙などのハードウェア設計者たちは、毎日のかなりの時間を非正味業務に費やしています。PLMシステム、共有ドライブ、古いPDF、属人的な記憶等、企業内のあらゆる場所に散らばった知見を探し回りながら、CADでの設計業務を行なっています。',
-      pLead2: '失われるのは時間だけではありません。例えば、自動車開発における後工程での設計変更は、金型改修とプログラム遅延で数百万ドル規模のコストになり得ます。企業の知見が人とともに流出すれば、そのコストは将来のすべてのプログラムで膨らみ続けます。',
-      pc1Desc: 'ハードウェア設計者の時間のうち非正味業務が占める割合。エンジニアリングリーダーの半数は実態を勤務時間の20〜39%と推定<em>（CoLab, 2024）</em>。会議を含めると50%に達します。',
-      pc2Num: '変更1件で数百万円以上のコスト',
-      pc2Desc: '自動車開発における後工程の設計変更は、1件で金型改修とプログラム遅延により数百万円以上のコストが発生。知見のギャップは構造的な問題であり、人材の入れ替わりとともに悪化します。',
-      prodEyebrow: 'プロダクト',
-      prodH2: '企業の知識（暗黙知、形式知）を構造知にする<br/>エンジニアリングデザインのための組織知プラットフォーム。',
-      prodDesc: '業界標準・DFM（製造性）ルール・材料特性といった一般知見と、過去の不具合や設計変更の経緯、社内基準といった企業固有の知見を、テキスト・図面・3D形状を横断してつなぎます。そのうえで、いま設計している形状と文脈に合った知見を、根拠となる出典付きで提示します。',
-      prodDesc2: 'さらにMetisは、日々の設計業務を通じて熟練設計者の判断理由など、文書に残らない設計メタデータを蓄積します。知見は使われるほど積み上がり、人が異動・退職しても組織に残り、暗黙知・経験知として蓄えられていきます。',
-      vEyebrow: 'ビジョン',
-      vH2: '企業の全情報に基づいた<br/>設計判断を実現',
-      vLead1: 'どのエンジニアも、ドキュメントには残らない判断を積み重ねています。市場不具合を受けてフィレット半径を大きくした理由、公差を変えざるを得ないサプライヤー特有の癖、一人の頭の中にしかない対策。Metisは、最も経験豊富な人を含む現場のエンジニアが設計業務をするそばから、こうした暗黙知を捉え、生まれた瞬間に構造化された検索可能な知見へと変換します。',
-      vLead2: 'やがてそれは、設計判断のたびに蓄積され続ける企業の集合知となります。人が入れ替わっても企業に残り、専門知見を次世代のエンジニアへと受け継いでいきます。',
-      tEyebrow: 'チーム',
-      tH2: '実体験に基づく課題を<br/>MITでの研究を用いて解決。',
-      roleCeo: '共同創業者 & CEO', roleCto: '共同創業者 & CTO',
-      nameHiro: '小笠原 浩樹',
-      nameRowell: 'カストロ ローウェル',
-      bioHiro: 'トヨタ自動車 ボデー設計部にて日米においてRAV4、ハイランダー、シエナ等の車両設計主任エンジニア。14件の特許および権利を保有。MITシステムデザイン＆マネジメント学科(SDM)及び電気工学＆コンピュータサイエンス学科(EECS)のデュアル修士学位を取得。MIT在学中はFordにてStrategy Leadership Programを通じて、次世代電気自動車の戦略立案、AppleにてEngineering Leadership Programを通じて次世代製品の企画及び設計にプロダクトデザイナーとして関わる。2024 MIT SDM Award受賞。',
-      bioRowell: 'Shellにてフィリピン、シンガポール、マレーシア、タイ、UAEのデジタルトランスフォーメーションマネジャーとして社内DXを推進。Shell VP賞を2度受賞。MITシステムデザイン＆マネジメント学科(SDM)及び電気工学＆コンピュータサイエンス学科(EECS)のデュアル修士学位を取得。MIT Computer Science & Artificial Intelligence Laboratoryに所属。彼のMIT論文(エンジニアリングデザインにおけるセマンティック学習)がソリューションのコア技術を担う。フィリピンにてスタートアップの創業経験あり。',
-      tagH1: 'トヨタ, フォード & Apple · 10年', tagH2: '設計主任エンジニア', tagH3: 'CADエキスパート',
-      tagR1: 'Shell · 9年', tagR2: 'DXマネージャー', tagR4: 'Shell VP賞 2回',
-      trEyebrow: 'トラクション',
-      trH2: 'カスタマーディスカバリーからプロダクトデモまでの一貫したフィードバック。',
-      tr1T: '100名以上のカスタマーインタビュー',
-      tr1D: '自動車メーカーおよびサプライヤーを対象に実施。コアとなる課題を検証し、プロダクトの意思決定に反映。',
-      tr2T: '開発済みの試作品',
-      tr2D: '現場のエンジニアが抱える課題に応え、エンジニアリングのワークフローを効率化。',
-      tr3T: 'OEM・サプライヤーとのエンゲージメント（有償パイロット契約締結）',
-      tr3D: '試作品のデモを経て、自動車メーカーおよびサプライヤーのエンジニアとディレクターから積極的な関心。現場のエンジニアとマネージャーの双方と課題を確認し、有償パイロット契約を締結。',
-      tr4T: 'MIT発のスタートアップ',
-      tr4D: 'Bill Aulet教授の起業101クラスから誕生し、MIT Sandbox Innovation Fund Programによる支援を受ける。MIT $100K起業コンペでMITスタートアップ80社のうちトップ7社のうちの一社に選出（<a href="https://www.youtube.com/live/wkhGFYeK5D4?si=vFq5sny27AhLlAWw&t=3605">ピッチ動画</a>）。',
-      tr5T: 'Y Combinator トップ10%',
-      tr5D: '初挑戦でY Combinator応募者のトップ10%にランクイン。',
+      pH2: 'どの部品にも経緯がある。それがメール、共有ドライブ、Wiki、会議に散らばっている。',
+      pLead1: 'なぜその材料、その板厚、そのRなのか。答えは記録されなかったレビューか、異動したベテランの中にあります。だから同じ問題が、直すのが最も高くつく終盤に、また起きます。',
+      pc1Desc: 'のエンジニアリング時間が、情報探しに費やされている。',
+      pc1Src: '出典：CoLab Software, 2024 + 顧客インタビュー',
+      secT: '設計データは、貴社の環境から出しません。',
+      secD: 'Metisは貴社のサーバー、または貴社自身のクラウドアカウント内で動作し、データが共有モデルの学習に使われることはありません。すべての回答に出典を表示し、変更は必ず設計者が承認します。',
+      secLink: 'セキュリティと導入形態 →',
+      howEyebrow: '仕組み', howH2: 'いつも通りレビューし、設計しながら聞く。',
+      s1k: 'いつも通りレビュー', s1t: '「なぜ」を記録', s1d: 'いつも通り画面共有でデザインレビュー。Metisが部品、寸法、変更内容、その理由を記録します。',
+      s2k: '設計しながら聞く', s2t: '必要な知見をすぐに', s2d: '質問すると、文書、2D図面、3Dモデルから関連する知見を出典付きで返します。',
+      s3k: '使うほど豊かに', s3t: '知見が組織に残る', s3d: 'レビューのたびに知見が蓄積。人やサプライヤーが替わっても知見は残ります。',
+      caseEyebrow: '導入事例', caseH2: '御社と同じ設計チームが、すでにMetisを使い始めています。',
+      lblChallenge: '課題', lblMetis: 'Metisの役割',
+      c1w: '大手自動車OEM', c1a: '車両設計', c1c: 'レビューでの判断の「なぜ」が、議事録にも図面にも残らない。', c1m: '形状に紐づく設計判断の自動記録（2D/3D付き議事録）。',
+      c2w: '大手自動車OEM', c2a: '車両開発', c2c: '日々の設計検討での判断理由が、最終デザインレビューまでに失われる。', c2m: '設計検討ごとの判断理由を2D/3Dと紐づけて記録し、不足している情報を問いかける。',
+      c3w: 'グローバルTier 1サプライヤー', c3a: '自動車向け製品開発', c3c: 'RFQのたびに過去案件を探し、実現性検討に時間がかかる。', c3m: '過去のRFQから実現性検討書を自動作成。',
+      agEyebrow: 'AIエージェントのために', agH2: 'あなたのAIエージェントは、Metisの上で動く。',
+      a1k: 'RFQ実現性検討', a1d: '新規RFQを過去部品、教訓、サプライヤー制約と照合。',
+      a2k: '設計チェック', a2d: '基準違反や過去の不具合につながる形状を、出典付きで指摘。',
+      a3k: '変更影響', a3d: '設計変更が影響するすべての部品と過去の判断を特定。',
+      c2cH: 'Context-to-CAD：', c2cB: 'MetisはCADエージェントに設計の文脈を渡します。形状はCATIAエージェントやtext-to-CADツールが作成します。',
+      nowEyebrow: 'なぜ今か', nowH: 'AIエージェントの登場と、ベテランの退職が同時に来ている。',
+      nowStat: '23%', nowL: '米国のエンジニアのうち、55歳以上が占める割合。',
+      nowSrc: '出典：BLS CPS 2023 Table 11b（エンジニア職、55歳以上が23%）',
+      valEyebrow: '終盤の設計変更のコスト',
+      valH2: '設計変更は、自動車開発のエンジニアリング工数の3分の1から2分の1を占める。',
+      valBody: 'その多くは、必要な知見なしに下された判断に行き着きます。設計中に問題を見つけられれば、その工数は新しい開発に戻せます。',
+      valSrc: '出典：Terwiesch & Loch, 自動車開発における設計変更指示の研究, Journal of Product Innovation Management, 1999.',
+      calcH: '御社の場合を試算', calcEng: '設計者の人数', calcCost: '設計者1人あたりの年間人件費（総額）', calcAvoid: '回避できる設計変更工数の割合',
+      calcOut: '年間に取り戻せるエンジニアリング工数',
+      calcNote: '入力値 × 設計変更に使われる工数の3分の1（研究の下限値）。人件費は円で入力します。試算であり、保証ではありません。',
       navNews: 'ニュース', newsEyebrow: 'ニュース', newsH2: '最新ニュース', newsMore: '続きを読む →',
       news1Date: '2026年10月24日',
       news1T: 'Metis、Founder University Japan US Immersion Weekで投資家の推薦数2位に',
@@ -1923,37 +1858,16 @@
       news4T: 'Metis、2026年 MIT $100K起業コンペでファイナリストに選出',
       news4D: 'Metis（当時のチーム名：DesignFlowAI）は、MITを代表するスタートアップコンペ「MIT $100K起業コンペ」で、約80社の中から3ラウンドを経てファイナリスト7社に選ばれました。',
       cEyebrow: 'お問い合わせ',
-      cH2: 'デモのご依頼/パイロットのご相談。',
-      cP: '現在、各業界のハードウェア設計チームとパイロットを進めています。エンジニア、マネージャー、投資家の方からのお問い合わせをお待ちしています。',
-      badge1: 'パイロットのご相談', badge2: '投資家の方', badge3: 'エンジニア採用',
-      fFirst: '名', fLast: '姓', fEmail: '勤務先メールアドレス', fCompany: '会社名',
-      fRole: '私は…', fMsg: 'メッセージ（任意）',
-      opt0: '役割を選択してください', opt1: 'エンジニア',
-      opt2: 'エンジニアリングマネージャー／ディレクター', opt3: '投資家／VC',
-      opt4: 'CAD／PLM管理者', opt5: 'その他',
-      fSubmit: 'デモを申し込む →', fNote: '1営業日以内にご返信します。',
+      cH2: '御社のデザインレビューで、Metisを体験してください。',
+      cP: '会社のメールアドレスをご入力ください。30分のデモを設定します。',
+      fEmail: '勤務先メールアドレス', fSubmit: 'デモを申し込む →', fNote: '1営業日以内にご返信します。',
       successH: 'リクエストを受け付けました。',
       successP: 'お問い合わせありがとうございます。1営業日以内にご連絡いたします。',
-      phFirst: '太郎', phLast: '山田', phEmail: 'taro@company.com', phCompany: 'トヨタ、キヤノン、三菱重工…',
-      phMsg: 'チーム構成、CAD環境、お問い合わせのきっかけなどをお聞かせください…',
+      phEmail: 'taro@company.com',
       footContact: 'お問い合わせ',
       footCopilot: 'Microsoft 365 Copilotとの比較', footGlean: 'Gleanとの比較',
-      footSecurity: 'セキュリティと導入形態',
-      proof1: '元トヨタ設計主任エンジニアが開発（10年以上・特許14件）',
-      proof2: 'ハードウェア設計者100名以上へのインタビュー',
-      proof3: '日米の自動車OEM・Tier 1サプライヤーと協働',
-      proofMore: '実績を見る →',
-      secT: '設計データは、貴社の環境から出しません。',
-      secD: 'Metisは貴社のサーバー、または貴社自身のクラウドアカウント内で動作し、データが共有モデルの学習に使われることはありません。',
-      secLink: 'セキュリティと導入形態 →',
-      sdSummary: 'Metisは既存のCAD・PLM・共有ドライブ・社内Wikiとつながります。設計しながら質問すると出典付きで答えが届き、いつも通り設計するだけで設計の知見が蓄積されます。両方がエンジニアリングデザインのための組織知プラットフォームとなり、すべての回答を豊かにします。',
-      sdTools: '既存のツール', sdDrives: '共有ドライブ', sdWikis: '社内Wiki',
-      sd1Tag: '設計しながら<b>質問</b>', sd1T: 'ジャストインタイムの知見検索＆生成', sd1D: '設計中の部品に必要な知見を、出典付きで。',
-      sd2Tag: 'いつも通り<b>設計</b>', sd2T: '設計の知見を自動で記録', sd2D: '設計判断の理由が、追加の手間なく残ります。',
-      sdFeeds: 'すべての回答に反映', sdSaved: '自動で蓄積',
-      sd3T: 'エンジニアリングデザイン<wbr>のための<wbr>組織知プラットフォーム', sd3D: '人やサプライヤーが替わっても、知見は会社に残る。',
-      sdLoop: '設計のたびに、答えが豊かになる',
-      footTagline: 'エンジニアリングデザインのための<br/>組織知プラットフォーム',
+      footSecurity: 'セキュリティと導入形態', footTeam: 'チームとビジョン',
+      footTagline: '組織知で、<br/>エンジニアリングの可能性を解き放つ',
       footColProduct: 'プロダクト', footColResources: 'リソース', footColCompany: '会社',
       footCopy: '© 2026 Metis Technologies, Inc. All rights reserved.'
     };
@@ -1968,8 +1882,8 @@
     const PAGE_META = {
       en: { title: document.title, desc: metaDesc.content },
       ja: {
-        title: 'Metis — エンジニアリングデザインのための組織知プラットフォーム',
-        desc: 'AIによる知見抽出とCADのインテリジェントレイヤー。DFMガイドライン、過去知見、設計標準を形状に直接接続します。'
+        title: 'Metis - エンジニアリングデザインのための組織知プラットフォーム',
+        desc: '過去の不具合、設計基準、設計判断の理由を、CATIA・NXで設計しているその時に届けるエンジニアリングデザインのための組織知プラットフォーム。'
       }
     };
 
@@ -2216,36 +2130,25 @@
     reveals.forEach(r => observer.observe(r));
 
     function handleSubmit() {
-      const firstName = document.getElementById('firstName').value.trim();
-      const lastName  = document.getElementById('lastName').value.trim();
-      const email     = document.getElementById('email').value.trim();
-      const company   = document.getElementById('company').value.trim();
-      const role      = document.getElementById('role').value;
-      const message   = document.getElementById('message').value.trim();
-
-      if (!firstName || !email) {
-        alert(currentLang === 'ja' ? 'お名前とメールアドレスを入力してください。' : 'Please enter your name and email.');
+      const email = document.getElementById('email').value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert(currentLang === 'ja' ? 'メールアドレスを入力してください。' : 'Please enter your work email.');
         return;
       }
-
       const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xreyjnar';
       const btn = document.querySelector('#demoForm .form-submit');
-
       // Fallback: open the visitor's email app if Formspree can't take the request.
       const sendByEmail = () => {
         const subject = encodeURIComponent('Metis Demo Request');
-        const body    = encodeURIComponent(
-          `Name: ${firstName} ${lastName}\nEmail: ${email}\nCompany: ${company}\nRole: ${role}\n\n${message}`
-        );
+        const body = encodeURIComponent(`Work email: ${email}`);
         window.location.href = `mailto:hiro@metistec.ai?subject=${subject}&body=${body}`;
         showSuccess();
       };
-
       if (btn) btn.disabled = true;
       fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ firstName, lastName, email, company, role, message, _subject: 'Metis Demo Request' })
+        body: JSON.stringify({ email, _subject: 'Metis Demo Request', language: currentLang })
       })
         .then(r => { if (r.ok) showSuccess(); else sendByEmail(); })
         .catch(sendByEmail)
@@ -2256,6 +2159,41 @@
       document.getElementById('demoForm').style.display = 'none';
       document.getElementById('formSuccess').classList.add('show');
     }
+
+
+    // ── VALUE CALCULATOR: visitor's inputs × 1/3 of capacity on engineering changes (Terwiesch & Loch, low end) ──
+    (function () {
+      const eng = document.getElementById('calcEng'), cost = document.getElementById('calcCost'), avoid = document.getElementById('calcAvoid');
+      if (!eng) return;
+      const out = document.getElementById('calcResult');
+      // EN: USD, cost in $K. JA: JPY, cost in 万円. Switches with the language toggle.
+      const CUR = {
+        en: { min: 60, max: 250, step: 10, def: 120, unit: 1e3,
+              label: v => '$' + v + 'K',
+              money: v => v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : '$' + Math.round(v / 1e3) + 'K' },
+        ja: { min: 500, max: 2500, step: 50, def: 1000, unit: 1e4,
+              label: v => Number(v).toLocaleString('ja-JP') + '万円',
+              money: v => v >= 1e8 ? '約' + (v / 1e8).toFixed(1) + '億円' : '約' + Math.round(v / 1e4).toLocaleString('ja-JP') + '万円' }
+      };
+      let cur = null;
+      function setCurrency() {
+        const k = document.documentElement.lang === 'ja' ? 'ja' : 'en';
+        if (k === cur) return;
+        cur = k; const c = CUR[k];
+        cost.min = c.min; cost.max = c.max; cost.step = c.step; cost.value = c.def;
+        update();
+      }
+      function update() {
+        const c = CUR[cur || 'en'];
+        document.getElementById('calcEngV').textContent = eng.value;
+        document.getElementById('calcCostV').textContent = c.label(cost.value);
+        document.getElementById('calcAvoidV').textContent = avoid.value + '%';
+        out.textContent = c.money(eng.value * cost.value * c.unit * (1 / 3) * (avoid.value / 100));
+      }
+      [eng, cost, avoid].forEach(el => el.addEventListener('input', update));
+      new MutationObserver(setCurrency).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      setCurrency();
+    })();
 
   </script>
 </body>
