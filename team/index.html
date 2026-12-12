@@ -1589,6 +1589,13 @@
     .security-text { font-size: 17px; line-height: 1.7; }
     .security-text strong { display: block; font-family: var(--font-display); font-size: 24px; line-height: 1.35; margin-bottom: 8px; color: var(--ink); }
     @media (max-width: 900px) { .security-band { padding: 48px 20px; } .security-text strong { font-size: 20px; } }
+    @media (max-width: 600px) {
+      #hero .hero-copy .hero-tiles { gap: 6px; }
+      #hero .hero-copy .hero-tiles .proof-tile { padding: 10px 9px; }
+      #hero .hero-copy .hero-tiles .proof-tile .n { font-size: 24px; }
+      #hero .hero-copy .hero-tiles .proof-tile .l { font-size: 11.5px; line-height: 1.35; }
+      html[lang="ja"] #hero .hero-copy .hero-tiles .proof-tile .l { font-size: 11px; letter-spacing: -0.01em; }
+    }
   </style>
   <script src="/analytics.js" defer></script>
 </head>
