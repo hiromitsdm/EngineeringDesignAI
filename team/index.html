@@ -1490,6 +1490,32 @@
     .hero-logo { display: inline-flex; align-items: center; height: 58px; padding: 6px 12px; background: #fff; border-radius: 8px; }
     @media (max-width: 600px) { .hero-logo { height: 48px; padding: 5px 10px; } .hero-backed { gap: 10px 12px; } }
     .hero-logo img { height: 100%; width: auto; display: block; }
+
+    /* 12/12: traction tiles sit inside the hero, over the video */
+    .hero-tiles { position: relative; width: 100%; max-width: 1400px; margin-top: 48px; text-align: left; }
+    .hero-tiles .proof-tile { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 22px 26px; }
+    .hero-tiles .proof-tile .n { color: #fff; font-size: 40px; }
+    .hero-tiles .proof-tile .l { color: rgba(255,255,255,0.78); }
+    @media (min-width: 1024px) {
+      #hero { padding-top: 40px; padding-bottom: 40px; }
+      .hero-backed { margin-top: 22px; padding-top: 16px; }
+    }
+    .hero-tiles { margin-top: 32px; }
+    .hero-tiles .proof-tile { padding: 18px 22px; }
+    .hero-tiles .proof-tile .n { font-size: 34px; }
+    .hero-tiles .proof-tile .l { margin-top: 6px; font-size: 14px; }
+    @media (max-width: 1023px) {
+      #hero .hero-grid { display: contents; }
+      #hero .hero-copy { order: 1; width: 100%; max-width: 760px; }
+      #hero .hero-tiles { order: 2; max-width: 760px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+      #hero .hero-visual { order: 3; width: 100%; max-width: 760px; margin-top: 32px; }
+      .hero-tiles .proof-tile { padding: 12px; border-radius: 12px; }
+      .hero-tiles .proof-tile .n { font-size: 26px; }
+      .hero-tiles .proof-tile .l { font-size: 12px; line-height: 1.35; }
+    }
+    #hero #traction.hero-tiles { background: transparent; border-top: 0; }
+    .hero-logo { height: 76px; padding: 8px 14px; }
+    @media (max-width: 600px) { .hero-logo { height: 56px; padding: 6px 10px; } }
   </style>
   <script src="/analytics.js" defer></script>
 </head>
