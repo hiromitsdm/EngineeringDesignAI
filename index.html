@@ -1487,7 +1487,8 @@
     .hero-copy .proof-strip { margin-top: 18px; }
     .hero-backed { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.18); }
     .hero-backed-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
-    .hero-logo { display: inline-flex; align-items: center; height: 32px; font-family: var(--font-display, inherit); font-weight: 600; font-size: 15px; color: rgba(255,255,255,0.9); }
+    .hero-logo { display: inline-flex; align-items: center; height: 58px; padding: 6px 12px; background: #fff; border-radius: 8px; }
+    @media (max-width: 600px) { .hero-logo { height: 48px; padding: 5px 10px; } .hero-backed { gap: 10px 12px; } }
     .hero-logo img { height: 100%; width: auto; display: block; }
   </style>
   <script src="/analytics.js" defer></script>
@@ -1533,9 +1534,9 @@
     </p>
     <div class="hero-backed" aria-label="Backed by">
       <span class="hero-backed-label" data-i18n="backed">Backed by</span>
-      <span class="hero-logo" data-logo="mit100k">MIT $100K</span>
-      <span class="hero-logo" data-logo="csail">MIT CSAIL</span>
-      <span class="hero-logo" data-logo="1stround">1stRound</span>
+      <span class="hero-logo"><img src="images/logos/mit-100k.png" alt="MIT $100K Entrepreneurship Competition" width="134" height="96"/></span>
+      <span class="hero-logo"><img src="images/logos/mit-csail.png" alt="MIT CSAIL" width="321" height="96"/></span>
+      <span class="hero-logo"><img src="images/logos/1stround.png" alt="1stRound (UTokyo IPC)" width="81" height="96"/></span>
     </div>
     </div>
     <div class="hero-visual">
