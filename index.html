@@ -1516,6 +1516,26 @@
     #hero #traction.hero-tiles { background: transparent; border-top: 0; }
     .hero-logo { height: 76px; padding: 8px 14px; }
     @media (max-width: 600px) { .hero-logo { height: 56px; padding: 6px 10px; } }
+
+    /* 12/12 line-break fixes */
+    .m-only { display: none; }
+    @media (max-width: 600px) { .m-only { display: inline; } .d-only { display: none; } }
+    @media (min-width: 1024px) {
+      html[lang="ja"] #contact h2, html[lang="ja"] #agents h2 { word-break: keep-all; }
+      html[lang="ja"] [data-i18n="footTagline"] { max-width: none; }
+      html[lang="ja"] #contact h2 { font-size: clamp(30px, 2.7vw, 40px); }
+      html[lang="ja"] .footer-tagline, html[lang="ja"] [data-i18n="footTagline"] { white-space: nowrap; }
+    }
+    @media (max-width: 600px) {
+      .hero-backed { flex-wrap: nowrap; gap: 10px; }
+      .hero-backed-label { flex: 0 0 auto; line-height: 1.3; }
+      .hero-logo { height: 46px; padding: 5px 8px; flex: 0 1 auto; min-width: 0; }
+      .hero-logo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+    }
+
+    @media (min-width: 1024px) and (max-width: 1199px) { html[lang="ja"] #agents h2 { font-size: 36px; } }
+    @media (min-width: 1024px) and (max-width: 1199px) { html[lang="ja"] [data-i18n="footTagline"] { font-size: 13px; } }
+    @media (min-width: 1200px) { html[lang="ja"] .agent-d { white-space: nowrap; } html[lang="ja"] .agent-row { flex-wrap: nowrap; } html[lang="ja"] .agent-k { flex: 0 0 auto; min-width: 140px; } }
   </style>
   <script src="/analytics.js" defer></script>
 </head>
@@ -1529,7 +1549,7 @@
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#product" data-i18n="navProduct">Product</a></li>
-        <li><a href="#security" data-i18n="navSecurity">Security</a></li>
+        <li><a href="security/" data-i18n="navSecurity">Security</a></li>
         <li><a href="#cases" data-i18n="navCases">Use cases</a></li>
         <li><a href="#news" data-i18n="navNews">News</a></li>
         <li><a href="team/" data-i18n="navTeam">Team</a></li>
@@ -1551,12 +1571,12 @@
     <div class="hero-grid">
     <div class="hero-copy">
     <h1 data-i18n="heroH1">Every design engineer knows <span class="accent">what your best experts know.</span></h1>
-    <p class="hero-sub" data-i18n="heroSub">Metis brings past issues, design rules and the reasoning behind decisions to your engineers while they design in CATIA and NX, so problems are caught before they turn into late-stage changes.</p>
+    <p class="hero-sub" data-i18n="heroSub">Metis brings past issues, design rules and the reasoning behind decisions to your engineers while they design in CAD, so problems are caught before they turn into late-stage changes.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary" data-i18n="ctaDemo">Request a Demo</a>
     </div>
     <div class="hero-backed" aria-label="Backed by">
-      <span class="hero-backed-label" data-i18n="backed">Backed by</span>
+      <span class="hero-backed-label" data-i18n="backed">Backed <br class="m-only"/>by</span>
       <span class="hero-logo"><img src="images/logos/mit-100k.png" alt="MIT $100K Entrepreneurship Competition" width="134" height="96"/></span>
       <span class="hero-logo"><img src="images/logos/mit-csail.png" alt="MIT CSAIL" width="321" height="96"/></span>
       <span class="hero-logo"><img src="images/logos/1stround.png" alt="1stRound (UTokyo IPC)" width="81" height="96"/></span>
@@ -1645,7 +1665,7 @@
   <section id="cases">
     <div class="section reveal">
       <div class="eyebrow" data-i18n="caseEyebrow">Use cases</div>
-      <h2 data-i18n="caseH2">Design teams like yours already work with Metis.</h2>
+      <h2 data-i18n="caseH2">Design teams at major OEMs and suppliers are already moving forward with Metis.</h2>
       <div class="card-grid">
         <div class="v2-card">
           <div class="case-who" data-i18n="c1w">Major auto OEM</div>
@@ -1833,7 +1853,7 @@
       navProduct: 'プロダクト', navSecurity: 'セキュリティ', navCases: '導入事例', navTeam: 'チーム',
       navTraction: 'トラクション', navCta: 'デモを申し込む', navNews: 'ニュース',
       heroH1: 'すべての設計者が、<br/><span class="accent">ベテランの知見で設計する。</span>',
-      heroSub: 'Metisは、過去の不具合、設計基準、設計判断の理由を、CATIA・NXで設計しているその時に届けます。問題は、手戻りになる前に見つかります。',
+      heroSub: 'Metisは、過去の不具合、設計基準、設計判断の理由を、CADで設計しているその時に届けます。問題は、手戻りになる前に見つかります。',
       ctaDemo: 'デモを申し込む',
       proof1: 'グローバルTier 1サプライヤーとの有償パイロット ・ 自動車OEM 2社とTier 1サプライヤー1社からLOI取得',
       st1: 'グローバルTier 1サプライヤーとの有償パイロット',
@@ -1852,12 +1872,12 @@
       s1k: 'いつも通りレビュー', s1t: '「なぜ」を記録', s1d: 'いつも通り画面共有でデザインレビュー。Metisが部品、寸法、変更内容、その理由を記録します。',
       s2k: '設計しながら聞く', s2t: '必要な知見をすぐに', s2d: '質問すると、文書、2D図面、3Dモデルから関連する知見を出典付きで返します。',
       s3k: '使うほど豊かに', s3t: '知見が組織に残る', s3d: 'レビューのたびに知見が蓄積。人やサプライヤーが替わっても知見は残ります。',
-      caseEyebrow: '導入事例', caseH2: '御社と同じ設計チームが、すでにMetisを使い始めています。',
+      caseEyebrow: '導入事例', caseH2: '大手OEMとサプライヤーの設計チームが、Metisの導入に向けて動き出しています。',
       lblChallenge: '課題', lblMetis: 'Metisの役割',
       c1w: '大手自動車OEM', c1a: '車両設計', c1c: 'レビューでの判断の「なぜ」が、議事録にも図面にも残らない。', c1m: '形状に紐づく設計判断の自動記録（2D/3D付き議事録）。',
       c2w: '大手自動車OEM', c2a: '車両開発', c2c: '日々の設計検討での判断理由が、最終デザインレビューまでに失われる。', c2m: '設計検討ごとの判断理由を2D/3Dと紐づけて記録し、不足している情報を問いかける。',
       c3w: 'グローバルTier 1サプライヤー', c3a: '自動車向け製品開発', c3c: 'RFQのたびに過去案件を探し、実現性検討に時間がかかる。', c3m: '過去のRFQから実現性検討書を自動作成。',
-      agEyebrow: 'AIエージェントのために', agH2: 'あなたのAIエージェントは、Metisの上で動く。',
+      agEyebrow: 'AIエージェントのために', agH2: 'あなたのAIエージェントは、<br/>Metisの上で動く。',
       a1k: 'RFQ実現性検討', a1d: '新規RFQを過去部品、教訓、サプライヤー制約と照合。',
       a2k: '設計チェック', a2d: '基準違反や過去の不具合につながる形状を、出典付きで指摘。',
       a3k: '変更影響', a3d: '設計変更が影響するすべての部品と過去の判断を特定。',
@@ -1866,7 +1886,7 @@
       nowStat: '23%', nowL: '米国のエンジニアのうち、55歳以上が占める割合。',
       nowSrc: '出典：BLS CPS 2023 Table 11b（エンジニア職、55歳以上が23%）',
       valEyebrow: '終盤の設計変更のコスト',
-      valH2: '設計変更は、自動車開発のエンジニアリング工数の3分の1から2分の1を占める。',
+      valH2: '設計変更は自動車開発の<br class="d-only"/>エンジニアリング工数の<br class="d-only"/>3分の1から2分の1を占める。',
       valBody: 'その多くは、必要な知見なしに下された判断に行き着きます。設計中に問題を見つけられれば、その工数は新しい開発に戻せます。',
       valSrc: '出典：Terwiesch & Loch, 自動車開発における設計変更指示の研究, Journal of Product Innovation Management, 1999.',
       calcH: '御社の場合を試算', calcEng: '設計者の人数', calcCost: '設計者1人あたりの年間人件費（総額）', calcAvoid: '回避できる設計変更工数の割合',
@@ -1886,7 +1906,7 @@
       news4T: 'Metis、2026年 MIT $100K起業コンペでファイナリストに選出',
       news4D: 'Metis（当時のチーム名：DesignFlowAI）は、MITを代表するスタートアップコンペ「MIT $100K起業コンペ」で、約80社の中から3ラウンドを経てファイナリスト7社に選ばれました。',
       cEyebrow: 'お問い合わせ',
-      cH2: '御社のデザインレビューで、Metisを体験してください。',
+      cH2: '御社のデザインレビューで、<br/>Metisを体験してください。',
       cP: '会社のメールアドレスをご入力ください。30分のデモを設定します。',
       fEmail: '勤務先メールアドレス', fSubmit: 'デモを申し込む →', fNote: '1営業日以内にご返信します。',
       successH: 'リクエストを受け付けました。',
@@ -1895,7 +1915,7 @@
       footContact: 'お問い合わせ',
       footCopilot: 'Microsoft 365 Copilotとの比較', footGlean: 'Gleanとの比較',
       footSecurity: 'セキュリティと導入形態', footTeam: 'チームとビジョン',
-      footTagline: '組織知で、<br/>エンジニアリングの可能性を解き放つ',
+      footTagline: '組織知で、エンジニアリングの可能性を解き放つ',
       footColProduct: 'プロダクト', footColResources: 'リソース', footColCompany: '会社',
       footCopy: '© 2026 Metis Technologies, Inc. All rights reserved.'
     };
