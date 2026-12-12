@@ -1536,6 +1536,36 @@
     @media (min-width: 1024px) and (max-width: 1199px) { html[lang="ja"] #agents h2 { font-size: 36px; } }
     @media (min-width: 1024px) and (max-width: 1199px) { html[lang="ja"] [data-i18n="footTagline"] { font-size: 13px; } }
     @media (min-width: 1200px) { html[lang="ja"] .agent-d { white-space: nowrap; } html[lang="ja"] .agent-row { flex-wrap: nowrap; } html[lang="ja"] .agent-k { flex: 0 0 auto; min-width: 140px; } }
+    /* 12/12: Backed by sits under the traction tiles, full hero width */
+    #hero > .hero-backed { width: 100%; max-width: 1400px; margin-top: 18px; padding-top: 0; border-top: 0; position: relative; }
+    @media (max-width: 1023px) {
+      #hero > .hero-backed { order: 3; max-width: 760px; margin-top: 16px; }
+      #hero .hero-visual { order: 4; }
+    }
+    @media (min-width: 1024px) {
+      #hero { padding-top: 24px; padding-bottom: 28px; }
+      .hero-tiles { margin-top: 22px; }
+      .hero-tiles .proof-tile { padding: 14px 22px; }
+      #hero > .hero-backed { margin-top: 14px; }
+      .hero-logo { height: 68px; padding: 7px 12px; }
+    }
+    @media (min-width: 1024px) and (max-width: 1365px) {
+      #hero .mq-chip { min-height: 24px; padding: 0 8px; font-size: 12px; }
+      #hero .mq-chips { gap: 5px; }
+    }
+    /* 12/12 line-break audit: phrase-aware JA wrapping, no orphans */
+    html[lang="ja"] body { word-break: auto-phrase; }
+    h1, h2, h3, .case-who, .proof-tile .l, .now-l, [data-i18n="footTagline"] { text-wrap: balance; }
+    p, .card-desc, .agent-d, .desc, .src, .c2c, .calc-note, .team-bio, .news-card p { text-wrap: pretty; }
+    @media (min-width: 1024px) { html[lang="ja"] #value h2 { font-size: clamp(30px, 2.9vw, 40px); } }
+    @media (max-width: 600px) { #vision h2 br, #team h2 br { display: none; } }
+    .nw { white-space: nowrap; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { text-wrap: pretty; }
+    @media (max-width: 600px) {
+      html[lang="ja"] #contact h2, html[lang="ja"] #agents h2 { font-size: 24px; word-break: keep-all; }
+      html[lang="ja"] #value h2 { font-size: 26px; }
+    }
+    @media (max-width: 600px) { html[lang="ja"] h2 { font-size: clamp(24px, 6.8vw, 28px); } }
   </style>
   <script src="/analytics.js" defer></script>
 </head>
@@ -1674,7 +1704,7 @@
         <ul>
           <li><a href="./" data-i18n="footTeam">Team and vision</a></li>
           <li><a href="../#traction" data-i18n="navTraction">Traction</a></li>
-          <li><a href="mailto:hiro@metistec.ai" data-i18n="footContact">Contact</a></li>
+          <li><a href="mailto:hiro@metistec.ai" title="Email Metis">hiro@metistec.ai</a></li>
           <li><a href="../#contact" data-i18n="navCta">Request Demo</a></li>
         </ul>
       </div>
@@ -1707,9 +1737,9 @@
       heroH1: 'すべての設計者が、<br/><span class="accent">ベテランの知見で設計する。</span>',
       heroSub: 'Metisは、過去の不具合、設計基準、設計判断の理由を、CADで設計しているその時に届けます。問題は、手戻りになる前に見つかります。',
       ctaDemo: 'デモを申し込む',
-      proof1: 'グローバルTier 1サプライヤーとの有償パイロット ・ 自動車OEM 2社とTier 1サプライヤー1社からLOI取得',
-      st1: 'グローバルTier 1サプライヤーとの有償パイロット',
-      st2: '自動車OEM 2社とTier 1サプライヤー1社からのLOI',
+      proof1: 'グローバルTier&nbsp;1サプライヤーとの有償パイロット ・ 自動車OEM 2社とTier&nbsp;1サプライヤー1社からLOI取得',
+      st1: 'グローバルTier&nbsp;1サプライヤーとの有償パイロット',
+      st2: '自動車OEM 2社とTier&nbsp;1サプライヤー1社からのLOI',
       st3n: '約20', st3: '商談中のOEM・サプライヤー',
       backed: '採択・支援', mark2: 'MIT $100K起業コンペ ファイナリスト',
       pEyebrow: '課題',
@@ -1728,17 +1758,17 @@
       lblChallenge: '課題', lblMetis: 'Metisの役割',
       c1w: '大手自動車OEM', c1a: '車両設計', c1c: 'レビューでの判断の「なぜ」が、議事録にも図面にも残らない。', c1m: '形状に紐づく設計判断の自動記録（2D/3D付き議事録）。',
       c2w: '大手自動車OEM', c2a: '車両開発', c2c: '日々の設計検討での判断理由が、最終デザインレビューまでに失われる。', c2m: '設計検討ごとの判断理由を2D/3Dと紐づけて記録し、不足している情報を問いかける。',
-      c3w: 'グローバルTier 1サプライヤー', c3a: '自動車向け製品開発', c3c: 'RFQのたびに過去案件を探し、実現性検討に時間がかかる。', c3m: '過去のRFQから実現性検討書を自動作成。',
+      c3w: 'グローバルTier&nbsp;1サプライヤー', c3a: '自動車向け製品開発', c3c: 'RFQのたびに過去案件を探し、実現性検討に時間がかかる。', c3m: '過去のRFQから実現性検討書を自動作成。',
       agEyebrow: 'AIエージェントのために', agH2: 'あなたのAIエージェントは、<br/>Metisの上で動く。',
       a1k: 'RFQ実現性検討', a1d: '新規RFQを過去部品、教訓、サプライヤー制約と照合。',
       a2k: '設計チェック', a2d: '基準違反や過去の不具合につながる形状を、出典付きで指摘。',
       a3k: '変更影響', a3d: '設計変更が影響するすべての部品と過去の判断を特定。',
-      c2cH: 'Context-to-CAD：', c2cB: 'MetisはCADエージェントに設計の文脈を渡します。形状はCATIAエージェントやtext-to-CADツールが作成します。',
+      c2cH: 'Context-to-CAD：', c2cB: 'MetisはCADエージェントに設計の文脈を渡します。形状はCATIAエージェントや<span class="nw">text-to-CAD</span>ツールが作成します。',
       nowEyebrow: 'なぜ今か', nowH: 'AIエージェントの登場と、ベテランの退職が同時に来ている。',
       nowStat: '23%', nowL: '米国のエンジニアのうち、55歳以上が占める割合。',
       nowSrc: '出典：BLS CPS 2023 Table 11b（エンジニア職、55歳以上が23%）',
       valEyebrow: '終盤の設計変更のコスト',
-      valH2: '設計変更は自動車開発の<br class="d-only"/>エンジニアリング工数の<br class="d-only"/>3分の1から2分の1を占める。',
+      valH2: '設計変更は自動車開発の<br/>エンジニアリング工数の<br/>3分の1から2分の1を<br class="m-only"/>占める。',
       valBody: 'その多くは、必要な知見なしに下された判断に行き着きます。設計中に問題を見つけられれば、その工数は新しい開発に戻せます。',
       valSrc: '出典：Terwiesch & Loch, 自動車開発における設計変更指示の研究, Journal of Product Innovation Management, 1999.',
       calcH: '御社の場合を試算', calcEng: '設計者の人数', calcCost: '設計者1人あたりの年間人件費（総額）', calcAvoid: '回避できる設計変更工数の割合',
