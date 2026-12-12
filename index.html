@@ -1605,6 +1605,12 @@
       .hero-copy .hero-backed { width: 100%; }
       .hero-copy .hero-backed .hero-logo { height: 90px; padding: 10px 14px; }
     }
+    /* 12/12: EN footer tagline and contact lead on one line too (desktop) */
+    @media (min-width: 1024px) {
+      .contact-copy [data-i18n="cP"] { max-width: none; white-space: nowrap; }
+    }
+    @media (min-width: 1024px) and (max-width: 1199px) { [data-i18n="cP"] { font-size: 14px; } }
+    @media (min-width: 1200px) { .footer-tagline { max-width: none; white-space: nowrap; } }
   </style>
   <script src="/analytics.js" defer></script>
 </head>
