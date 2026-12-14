@@ -1572,6 +1572,27 @@
     .hero-copy .hero-tiles .proof-tile .n { font-size: 30px; }
     .hero-copy .hero-tiles .proof-tile .l { margin-top: 4px; font-size: 13px; line-height: 1.4; }
     .hero-copy .hero-actions { margin-top: 24px; }
+    /* hero email capture: email field on the left, CTA on the right */
+    .hero-copy .hero-email { flex-wrap: nowrap; align-items: stretch; gap: 12px; max-width: 560px; }
+    .hero-email input {
+      flex: 1 1 auto; min-width: 0; padding: 14px 24px;
+      background: #fff; color: var(--ink); border: 1px solid transparent; border-radius: var(--r-pill);
+      font-family: var(--font-text); font-size: 17px; outline: none; appearance: none;
+      transition: box-shadow 0.15s;
+    }
+    .hero-email input::placeholder { color: var(--text-2); }
+    .hero-email input:focus { box-shadow: 0 0 0 3px rgba(78, 161, 240, 0.55); }
+    #hero .hero-email .btn-primary { flex: 0 0 auto; white-space: nowrap; }
+    #hero .hero-email .btn-primary:disabled { opacity: 0.6; cursor: default; transform: none; }
+    .hero-email-note { margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, 0.78); }
+    .hero-email-ok { display: none; margin-top: 24px; font-size: 17px; font-weight: 600; color: #fff; }
+    .hero-email-ok.show { display: block; }
+    /* phones: stack the field above a full-width button */
+    @media (max-width: 600px) {
+      .hero-copy .hero-email { flex-direction: column; max-width: none; gap: 10px; }
+      #hero .hero-email .btn-primary { width: 100%; padding: 14px 18px; font-size: 16px; }
+      .hero-email input { font-size: 16px; padding: 13px 20px; }
+    }
     .hero-copy .hero-backed { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.18); }
     @media (min-width: 1024px) { #hero { padding-top: 48px; padding-bottom: 48px; } .hero-logo { height: 64px; } }
     @media (max-width: 1023px) {
@@ -1647,9 +1668,13 @@
     <div class="hero-copy">
     <h1 data-i18n="heroH1">Every design engineer knows <span class="accent">what your best experts know.</span></h1>
     <p class="hero-sub" data-i18n="heroSub">Metis captures why decisions are made in your design reviews, combines it with what’s already in your PLM and shared drives, and brings it to your design engineers in CAD, so they design faster and get it right the first time.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary" data-i18n="ctaDemo">Request a Demo</a>
-    </div>
+    <form class="hero-actions hero-email" id="heroForm" novalidate onsubmit="event.preventDefault(); handleSubmit('hero');">
+      <label for="heroEmail" class="mq-sr" data-i18n="fEmail">Work Email</label>
+      <input type="email" id="heroEmail" autocomplete="email" placeholder="Work email" data-i18n-ph="heroPh" required/>
+      <button type="submit" class="btn-primary" data-i18n="fSubmit">Request a Demo →</button>
+    </form>
+    <p class="hero-email-note" id="heroNote" data-i18n="heroNote">30-minute personalized walkthrough. No sales pressure.</p>
+    <p class="hero-email-ok" id="heroSuccess" role="status" data-i18n="successP">Thanks for reaching out. We will be in touch within one business day.</p>
     <div class="hero-backed" aria-label="Backed by">
       <span class="hero-backed-label" data-i18n="backed">Backed <br class="m-only"/>by</span>
       <span class="hero-logo"><img src="images/logos/mit-100k.png" alt="MIT $100K Entrepreneurship Competition" width="134" height="96"/></span>
@@ -1680,8 +1705,8 @@
       <div class="eyebrow" data-i18n="pEyebrow">The Problem</div>
       <div class="problem-grid">
         <div>
-          <h2 data-i18n="pH2">Every part has a story. It is scattered across email, drives, wikis and meetings.</h2>
-          <p class="problem-lead" data-i18n="pLead1">Why that material, that thickness, that radius? The answer lives in scattered information, a review nobody recorded, or in an engineer who moved on.</p>
+          <h2 data-i18n="pH2">The information design needs is scattered across many tools and many people&rsquo;s heads.</h2>
+          <p class="problem-lead" data-i18n="pLead1">Which material, which thickness, which radius: the answer lives in CAD, PLM, shared drives, the intranet, simulations and meetings with other engineers.</p>
         </div>
         <div class="problem-cards">
           <div class="problem-card big">
@@ -1929,8 +1954,8 @@
       st3n: '約20', st3: '商談中のOEM・サプライヤー',
       backed: '採択・支援', mark2: 'MIT $100K起業コンペ ファイナリスト',
       pEyebrow: '課題',
-      pH2: 'どの部品にも経緯がある。それがメール、共有ドライブ、Wiki、会議に散らばっている。',
-      pLead1: 'なぜその材料、その板厚、そのRなのか。答えは散在した情報か、記録されなかったレビューか、エンジニアの頭の中にあります。',
+      pH2: '設計に必要な情報は<br/>様々なソフトウェア、<br/>多くの人々の頭の中に<br/>散らばっている',
+      pLead1: 'どの材料、どの板厚、どのRにするかは、CAD、PLM、共有ドライブ、社内イントラネット、シミュレーション、エンジニアとの会議の情報にあります。',
       pc1Desc: 'のエンジニアリング時間が、情報探しに費やされている。',
       pc1Src: '出典：CoLab Software, 2024 + 顧客インタビュー',
       secT: '設計データは、貴社の環境から出しません。',
@@ -1980,6 +2005,8 @@
       successH: 'リクエストを受け付けました。',
       successP: 'お問い合わせありがとうございます。1営業日以内にご連絡いたします。',
       phEmail: 'taro@company.com',
+      heroPh: '勤務先メールアドレス',
+      heroNote: '御社に合わせた30分のデモ。無理な営業はいたしません。',
       footContact: 'お問い合わせ',
       footCopilot: 'Microsoft 365 Copilotとの比較', footGlean: 'Gleanとの比較',
       footSecurity: 'セキュリティと導入形態', footTeam: 'チームとビジョン',
@@ -2245,14 +2272,19 @@
     }, { threshold: 0.08 });
     reveals.forEach(r => observer.observe(r));
 
-    function handleSubmit() {
-      const email = document.getElementById('email').value.trim();
+    // source: 'hero' (email field in the hero) or the contact section form (default)
+    function handleSubmit(source) {
+      const isHero = source === 'hero';
+      const input = document.getElementById(isHero ? 'heroEmail' : 'email');
+      const email = input.value.trim();
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         alert(currentLang === 'ja' ? 'メールアドレスを入力してください。' : 'Please enter your work email.');
+        input.focus();
         return;
       }
       const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xreyjnar';
-      const btn = document.querySelector('#demoForm .form-submit');
+      const btn = document.querySelector(isHero ? '#heroForm button' : '#demoForm .form-submit');
+      const showSuccess = isHero ? showHeroSuccess : showContactSuccess;
       // Fallback: open the visitor's email app if Formspree can't take the request.
       const sendByEmail = () => {
         const subject = encodeURIComponent('Metis Demo Request');
@@ -2264,14 +2296,20 @@
       fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ email, _subject: 'Metis Demo Request', language: currentLang })
+        body: JSON.stringify({ email, _subject: 'Metis Demo Request', language: currentLang, source: isHero ? 'hero' : 'contact' })
       })
         .then(r => { if (r.ok) showSuccess(); else sendByEmail(); })
         .catch(sendByEmail)
         .finally(() => { if (btn) btn.disabled = false; });
     }
 
-    function showSuccess() {
+    function showHeroSuccess() {
+      document.getElementById('heroForm').style.display = 'none';
+      document.getElementById('heroNote').style.display = 'none';
+      document.getElementById('heroSuccess').classList.add('show');
+    }
+
+    function showContactSuccess() {
       document.getElementById('demoForm').style.display = 'none';
       document.getElementById('formSuccess').classList.add('show');
     }
