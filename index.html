@@ -1447,6 +1447,11 @@
     .card-kicker { font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-2); }
     .card-title { font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
     .card-desc { font-size: 15px; line-height: 1.55; color: var(--text-2); }
+    /* How it works: share rows across the 3 cards so titles and descriptions start at the same height */
+    @supports (grid-template-rows: subgrid) { @media (min-width: 901px) {
+      #product .v2-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
+      #product .card-num { justify-self: start; }
+    } }
     .case-who { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--navy); }
     .case-area { font-size: 14px; color: var(--text-2); margin-top: -6px; margin-bottom: 4px; }
     .case-label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #8a4b0f; margin-top: 4px; }
@@ -1737,7 +1742,7 @@
         <div class="v2-card">
           <span class="card-num">1</span>
           <div class="card-kicker" data-i18n="s1k">Review as usual</div>
-          <div class="card-title" data-i18n="s1t">Capture the why behind the design</div>
+          <div class="card-title" data-i18n="s1t">Capture the design rationale</div>
           <div class="card-desc" data-i18n="s1d">Through your usual design reviews, Metis records the part, the dimension, the change and the reason, with 2D and 3D context.</div>
         </div>
         <div class="v2-card">
@@ -1749,7 +1754,7 @@
         <div class="v2-card">
           <span class="card-num">3</span>
           <div class="card-kicker" data-i18n="s3k">Gets richer</div>
-          <div class="card-title" data-i18n="s3t">Knowledge becomes a company asset</div>
+          <div class="card-title" data-i18n="s3t">Knowledge as a company asset</div>
           <div class="card-desc" data-i18n="s3d">Every review adds to what Metis knows, so know-how stays when people or suppliers change.</div>
         </div>
       </div>
@@ -1955,7 +1960,7 @@
       st3n: '約20', st3: '商談中のOEM・サプライヤー',
       backed: '採択・支援', mark2: 'MIT $100K起業コンペ ファイナリスト',
       pEyebrow: '課題',
-      pH2: '設計に必要な情報は<br/>様々なソフトウェア、<br/>多くの人々の頭の中に<br/>散らばっている',
+      pH2: '設計に必要な情報は<br/>様々なソフトウェア、<br/>多くの人々の頭の中に<br/>散らばっている。',
       pLead1: 'どの材料、どの板厚、どのRにするかは、CAD、PLM、共有ドライブ、社内イントラネット、シミュレーション、エンジニアとの会議の情報にあります。',
       pc1Desc: 'のエンジニアリング時間が、情報探しに費やされている。',
       pc1Src: '出典：CoLab Software, 2024 + 顧客インタビュー',
@@ -2000,14 +2005,14 @@
       news4T: 'Metis、2026年 MIT $100K起業コンペでファイナリストに選出',
       news4D: 'Metis（当時のチーム名：DesignFlowAI）は、MITを代表するスタートアップコンペ「MIT $100K起業コンペ」で、約80社の中から3ラウンドを経てファイナリスト7社に選ばれました。',
       cEyebrow: 'お問い合わせ',
-      cH2: '御社の設計プロセスで、<br/>Metisを体験してください。',
+      cH2: 'ぜひMetisを体験してください。',
       cP: '会社のメールアドレスをご入力ください。30分のデモを設定します。',
       fEmail: '勤務先メールアドレス', fSubmit: 'デモを申し込む →', fNote: '1営業日以内にご返信します。',
       successH: 'リクエストを受け付けました。',
       successP: 'お問い合わせありがとうございます。1営業日以内にご連絡いたします。',
       phEmail: 'taro@company.com',
       heroPh: '勤務先メールアドレス',
-      heroNote: '御社に合わせた30分のデモ。無理な営業はいたしません。',
+      heroNote: '30分のデモ。無理な営業はいたしません。',
       footContact: 'お問い合わせ',
       footCopilot: 'Microsoft 365 Copilotとの比較', footGlean: 'Gleanとの比較',
       footSecurity: 'セキュリティと導入形態', footTeam: 'チームとビジョン',
