@@ -1592,11 +1592,17 @@
     .hero-email-note { margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, 0.78); }
     .hero-email-ok { display: none; margin-top: 24px; font-size: 17px; font-weight: 600; color: #fff; }
     .hero-email-ok.show { display: block; }
-    /* phones: stack the field above a full-width button */
+    /* phones: field and button side by side, half width each, text centred */
     @media (max-width: 600px) {
-      .hero-copy .hero-email { flex-direction: column; max-width: none; gap: 10px; }
-      #hero .hero-email .btn-primary { width: 100%; padding: 14px 18px; font-size: 16px; }
-      .hero-email input { font-size: 16px; padding: 13px 20px; }
+      .hero-copy .hero-email { flex-direction: row; max-width: none; gap: 8px; }
+      .hero-email input { flex: 1 1 0; font-size: 16px; padding: 12px 8px; text-align: center; }   /* 16px: no iOS zoom on focus */
+      .hero-email input::placeholder { font-size: 14px; }
+      #hero .hero-email .btn-primary { flex: 1 1 0; padding: 12px 8px; font-size: 15px; text-align: center; }
+    }
+    /* very narrow phones: stack, full width */
+    @media (max-width: 359px) {
+      .hero-copy .hero-email { flex-direction: column; }
+      #hero .hero-email .btn-primary { width: 100%; }
     }
     .hero-copy .hero-backed { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.18); }
     @media (min-width: 1024px) { #hero { padding-top: 48px; padding-bottom: 48px; } .hero-logo { height: 64px; } }
