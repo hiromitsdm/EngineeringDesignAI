@@ -1629,7 +1629,7 @@
       html[lang="ja"] #hero .hero-copy .hero-tiles .proof-tile .l { font-size: 11px; letter-spacing: -0.01em; }
     }
     @media (min-width: 1024px) {
-      .hero-copy .hero-backed { max-width: 620px; justify-content: space-between; flex-wrap: nowrap; gap: 14px; }
+      .hero-copy .hero-backed { width: 100%; max-width: 620px; justify-content: flex-start; flex-wrap: nowrap; gap: 24px; }   /* 2 logos: keep them together, not spread */
       .hero-copy .hero-backed .hero-logo { height: 78px; padding: 8px 12px; }
     }
     @media (min-width: 1024px) and (max-width: 1199px) { .hero-copy .hero-backed .hero-logo { height: 62px; } }
@@ -1688,7 +1688,9 @@
     <p class="hero-email-ok" id="heroSuccess" role="status" data-i18n="successP">Thanks for reaching out. We will be in touch within one business day.</p>
     <div class="hero-backed" aria-label="Backed by">
       <span class="hero-backed-label" data-i18n="backed">Backed <br class="m-only"/>by</span>
+      <!-- MIT $100K logo hidden for now:
       <span class="hero-logo"><img src="images/logos/mit-100k.png" alt="MIT $100K Entrepreneurship Competition" width="134" height="96"/></span>
+      -->
       <span class="hero-logo"><img src="images/logos/mit-csail.png" alt="MIT CSAIL" width="321" height="96"/></span>
       <span class="hero-logo"><img src="images/logos/1stround.png" alt="1stRound (UTokyo IPC)" width="81" height="96"/></span>
     </div>
